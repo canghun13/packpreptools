@@ -2849,3 +2849,9 @@ git status
 - **EXISTING-UPGRADE GO — Carton Cube.** 기존 Math는 유지. 10×5×5 cm 한 상자의 주요 출력 0m³ 재현, 새 fixture 수정 전 실패. 기존 표시 반올림이 양수를 0으로 만들 때만 최대 유효숫자 3자리. 정상 출력/경계/단위/입력/다른 엔진 유지. Oct15 변환 개선 재작업 아님. Generator와 Cube HTML만 날짜/설명/cache `20261130-cube-small-volume` 갱신. 신규 Tool/Cluster 0. 이번 Priority B이므로 broad discovery나 새 NO-GO 없음.
 - build/diff/static/content/responsive PASS, 42 calculators 159218 checks / workflow46 / Film30. local 실제 1440/1280/1024/900/768/600/480/390에서 기본/소량/경계/오류/Reset PASS; overflow·잘림·헤더 겹침·콘솔 오류0. 모바일 기존4계산/홈/Tools/Guide/Reference 회귀 PASS. 사용자 배지5 원문·링크·이미지·순서·footer 위치 normalized exact, SHA256 `d8d3f76a3cf30bda883237d3e48bf55d767c8a41dc7a8741ddc3325190a8326f`.
 - 다음: Cube 실사용 결과·기간일치 검색 관찰, Film 발견→노출 관찰, 우선 이슈 없을 때 신규 broad discovery 재개. 구현·Pages·실운영 확인은 closing에 실측 기록.
+
+### 2026-11-30 — Cube deployment closing
+
+- 구현 `36f12f6f61ba9928ac441f3fc48ef2a0e8e33af1` 정상 push, origin/main/actual remote/local 일치·clean. Pages [46382025545](https://github.com/canghun13/packpreptools/actions/runs/46382025545) 성공/구현 SHA 일치.
+- 실제 운영 1440/390에서 소량·기본·경계·오류 6개 및 Reset/재실행 PASS, 모바일 메뉴 정상, 측정 넘침/잘림/겹침과 콘솔 오류/경고 0. 운영 390px 스크린샷 저장소 외부 저장. Production HTML/버전 JS HTTPS200 및 로컬과 line-ending-normalized exact; 홈페이지 사용자 배지 5개 운영 원문 일치.
+- 이 closing은 문서만 변경. 다음 세션은 최신 main에서 시작, 기능 변경 기준은 위 구현 SHA. 최종 문서 SHA와 Pages는 최종 보고에서 실측.

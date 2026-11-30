@@ -52,3 +52,9 @@ High: none found in changed scope. Medium: undated Bing extracts, tiny Google sa
 1. Preserve Cube small-volume, default and unit-equivalence checks; compare matched search periods when available.
 2. Observe Film discovery to crawl/search without interpreting QA views as indexing.
 3. When no higher priority user-facing issue remains, resume broad genuinely new discovery from the retained exclusion ledger.
+
+## Deployment closing
+
+- Implementation `36f12f6f61ba9928ac441f3fc48ef2a0e8e33af1` pushed normally to main; all three hashes matched, working tree clean. Pages [46382025545](https://github.com/canghun13/packpreptools/actions/runs/46382025545) completed/success for the implementation SHA.
+- Real live Chrome-based browser at 1440 and 390 repeated the six local cases plus Reset/default rerun, PASS. Mobile menu open/close and 390 screenshot verified, saved outside the repo. No measured layout issue or browser console errors/warnings in the target checks. Other-page browser regressions were run locally, not claimed as a second live sweep.
+- Production HTML and versioned script both returned HTTPS200 and matched local content after line-ending normalization, no X-Robots-Tag. Home's post-footer badge markup matched exactly and still has five anchors. This closing only changes documentation; final commit and Pages run are reported after they are observed.
