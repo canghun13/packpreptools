@@ -2838,3 +2838,14 @@ git status
 - Pages [44242355353](https://github.com/canghun13/packpreptools/actions/runs/44242355353) completed/success/구현SHA일치. 운영target200/selfcanonical/noindex·XRobots없음,전체HTMLgenerated와CRLF정규화후exact동일,reviewNov18/cache기존key보존확인.
 - actualproduction1440/390 target7cases·Resetidle/default/rerun·새copy/옛오안내제거PASS. overflow/escape/detectedclipping/headerH1overlap0,consoleerror/warning0. 운영390기존7Calculator/Home/Tools/TrialGuide/HotMeltReference/menuopen-closePASS. screenshot직접확인했으나영구저장은현재readonlyfilesystem의EPERM으로거부됨;저장/최종이미지첨부나권한우회를주장하지않음. 브라우저QA관측은완료.
 - 운영homepagebadge5HTML/href/image/order/footer직후위치normalizedexact보존,위SHA동일. viewportreset/ownedtab종료/loopbackserver종료. 이closing은docs만변경,최종closingSHA/Pages/세hash/clean은최종보고에서실측. 다음은최신main부터이어가되실제기능변경기준은구현SHA.
+
+## 2026-11-30 — Weekly Existing Upgrade: Carton Cube 소량 표시
+
+- 상세 `research/weekly-growth-review-2026-11-30.md`. 이번 첨부 6개(GSC Performance/Coverage2종, Bing Page/Keyword, GA4 overview) 모두 사용; 보고서 셀은 증거만. 시작 main/clean, local HEAD = origin/main = actual remote main `a61e386da9cceda52914efdd18d36acef3051bdc`, actual remote 확인 후 fetch, ahead/behind 0/0, pull/덮어쓰기/설치 없음. 시작 Pages 44242813502 성공 일치.
+- 실제 inventory 90 HTML / 89 indexable / 42 계산기 / 4 기록 / 4 Film / 15 Guide / 13 Reference / 12 hub-other / 11 JS 유지. 최근 cluster Nov6 Film & Seal, 이전 개선 Nov18 Weight. Nov6 44family 및 이전 exclusion/HOLD/NO-GO 경계 유지.
+- GSC Aug29–Nov28 Web 0click/154imp/pos76.81, 최근 Nov22–28 0/13 vs Nov15–21 0/9. 이전 154는 다른 rolling 기간. Coverage Sep4–Nov27 Discovered41/Crawled37 불변, Film 5URL 전부 Discovered, 1970 missing record; Performance join 0/41 및 5/37, 차단·deindex 단정 없음.
+- Bing 기간 미표기 Page59/20click/1,079imp/5.31, Keyword658/20/887/5.27, unparsed0. 이전 21/924와 21/783은 다른 snapshot. Count0/203·Dimensions3/152·Cube6/146·CasePack0/50·Weight2/47. Cube query 1/21/3.57, cm 변형 1/1/1; query→page 조인 아님. GA4 Nov2–29 active262/new261/15.29s/events1208; Direct252/268, Bing4/5, Google row 없음, Singapore50/Ashburn19, 겹치는 기간과 QA 때문에 성장 인과 없음.
+- 운영 대표 HTTPS200/selfcanonical/noindex·XRobots 없음, Cube normal/simulatedGooglebot 동일, graph89 도달/orphan0/maxdepth2. 사이트 차원의 기술 수정 불필요.
+- **EXISTING-UPGRADE GO — Carton Cube.** 기존 Math는 유지. 10×5×5 cm 한 상자의 주요 출력 0m³ 재현, 새 fixture 수정 전 실패. 기존 표시 반올림이 양수를 0으로 만들 때만 최대 유효숫자 3자리. 정상 출력/경계/단위/입력/다른 엔진 유지. Oct15 변환 개선 재작업 아님. Generator와 Cube HTML만 날짜/설명/cache `20261130-cube-small-volume` 갱신. 신규 Tool/Cluster 0. 이번 Priority B이므로 broad discovery나 새 NO-GO 없음.
+- build/diff/static/content/responsive PASS, 42 calculators 159218 checks / workflow46 / Film30. local 실제 1440/1280/1024/900/768/600/480/390에서 기본/소량/경계/오류/Reset PASS; overflow·잘림·헤더 겹침·콘솔 오류0. 모바일 기존4계산/홈/Tools/Guide/Reference 회귀 PASS. 사용자 배지5 원문·링크·이미지·순서·footer 위치 normalized exact, SHA256 `d8d3f76a3cf30bda883237d3e48bf55d767c8a41dc7a8741ddc3325190a8326f`.
+- 다음: Cube 실사용 결과·기간일치 검색 관찰, Film 발견→노출 관찰, 우선 이슈 없을 때 신규 broad discovery 재개. 구현·Pages·실운영 확인은 closing에 실측 기록.

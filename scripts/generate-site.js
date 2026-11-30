@@ -267,7 +267,7 @@ phaseTools.find(({ slug }) => slug === "master-carton-dimensions").exampleNote =
 phaseTools.find(({ slug }) => slug === "carton-count").reviewed = "October 23, 2026";
 phaseTools.find(({ slug }) => slug === "carton-count").example = "For 125 units at 24 units per carton, 5 full cartons hold 120 units and 1 partial carton holds the remaining 5. Plan 6 cartons in total, with 19 unused unit places in the final carton (144 total capacity minus 125 required). For an exact 48-unit run at the same case pack, plan 2 full cartons and 0 partial cartons: the final carton holds 24 units and has 0 unused capacity.";
 phaseTools.find(({ slug }) => slug === "carton-count").exampleNote = "Enter whole counts: units required from 1 to 100,000,000 and units per carton from 1 to 1,000,000. Do not enter a fractional unit or an average case quantity.";
-phaseTools.find(({ slug }) => slug === "carton-cube").reviewed = "October 15, 2026";
+phaseTools.find(({ slug }) => slug === "carton-cube").reviewed = "November 30, 2026";
 phaseTools.find(({ slug }) => slug === "carton-cube").example = "One 24 × 16 × 12 in carton has 4,608 in³ of external cube: 4,608 ÷ 1,728 ≈ 2.666667 ft³, or about 0.075512 m³ (CBM). Twenty identical cartons total 53.333 ft³ and 1.510 m³. The totals use unrounded per-carton volumes.";
 
 const qualityTools = [
@@ -810,7 +810,7 @@ const toolContent = {
   "carton-cube": profile(
     "Use Carton Cube to calculate the external space occupied by one or more identical cartons. CBM means cubic meters (m³); cubic feet are shown as ft³. The result gives both units per carton as well as shipment totals, so a carton specification and a batch space plan can use the same measurements. Box Volume can use internal dimensions for capacity; this tool uses finished external dimensions for occupied space.",
     "Measure the closed carton’s maximum external length, width, and height in one unit and enter the number of identical cartons. Split the calculation when carton sizes differ. Include normal bulge or protrusions when they affect occupied space.",
-    "Use the per-carton m³ or ft³ value for one carton specification and the total for the entered carton count. For mixed-size shipments, calculate each size group separately and add the group totals in the same cubic unit; do not multiply average side lengths. Per-carton conversions display up to six decimal places and totals up to three, so multiplying rounded display values can differ slightly. These are geometric volumes, not a freight quote, billable weight, or a guarantee that the load fits a vehicle or pallet.",
+    "Use the per-carton m³ or ft³ value for one carton specification and the total for the entered carton count. For mixed-size shipments, calculate each size group separately and add the group totals in the same cubic unit; do not multiply average side lengths. Per-carton conversions normally display up to six decimal places and totals up to three. When ordinary rounding would hide a positive volume, the display keeps up to three significant digits instead, using scientific notation for very small numbers if needed. For example, one 10 × 5 × 5 cm carton is 250 cm³, or 0.00025 m³ total. Totals use unrounded values, so multiplying rounded display values can differ slightly. These are geometric volumes, not a freight quote, billable weight, or a guarantee that the load fits a vehicle or pallet.",
     ["Using internal dimensions for external space planning.", "Combining different carton sizes under one average dimension.", "Ignoring bulge, straps, or protruding closures.", "Treating cubic volume as a weight or freight quote."],
     "The result excludes pallet gaps, aisle space, irregular stacking, orientation constraints, unusable vehicle volume, weight limits, and carrier pricing. It does not guarantee that the cartons tessellate in a given space.",
     ["Before: measure finished external cartons by size group.", "After: use Cases per Pallet for a specific footprint and compare total shipment cube."],
@@ -1940,7 +1940,7 @@ function calculatorPage(tool) {
   const calculatorAssetVersion = tool.slug === "master-carton-weight" ? "20261029-weight-ceiling-2"
     : tool.slug === "pallet-height" ? "20261110-height-ceiling"
     : tool.slug === "carton-count" ? "20261023-carton-count"
-    : tool.slug === "carton-cube" ? "20261015-carton-cube"
+    : tool.slug === "carton-cube" ? "20261130-cube-small-volume"
     : Object.keys(countFields).length ? "20261009-discrete-counts"
     : adhesiveTools.some(({ slug }) => slug === tool.slug)
     ? "20260827-adhesive"

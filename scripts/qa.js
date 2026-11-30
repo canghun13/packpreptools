@@ -23,7 +23,7 @@ const targetedCalculatorCopyRules = {
   },
   "tools/carton-cube.html": {
     forbidden: [/Validate the .* manifest/i, /Count carton count/i],
-    required: ["CBM means cubic meters", "divide cm³ by 1,000,000", "divide in³ by 1,728", "Twenty identical cartons total 53.333 ft³ and 1.510 m³", "calculate each size group separately"]
+    required: ["CBM means cubic meters", "divide cm³ by 1,000,000", "divide in³ by 1,728", "Twenty identical cartons total 53.333 ft³ and 1.510 m³", "calculate each size group separately", "0.00025 m³ total", "rounding would hide a positive volume"]
   },
   "tools/label-cost.html": {
     forbidden: [/Validate the .* manifest/i, /Next action:<\/strong>\s*After:/i, /Count order count/i],

@@ -463,7 +463,11 @@
     const cubicMeters = unit === "cm" ? total / 1000000 : total * 0.000016387064;
     const eachMeters = unit === "cm" ? each / 1000000 : each * 0.000016387064;
     const eachFeet = unit === "cm" ? each / 28316.846592 : each / 1728;
-    return { primary: `${round(cubicMeters,3)} m³ total`, values: { "Cube per carton": `${round(each,2)} ${unit}³`, "Cubic meters per carton": `${round(eachMeters,6)} m³`, "Cubic feet per carton": `${round(eachFeet,6)} ft³`, "Carton count": `${cartons}`, "Total cubic feet": `${round(eachFeet * cartons,3)} ft³` } };
+    const displayCube = (value, places) => {
+      const rounded = round(value, places);
+      return rounded === 0 && value > 0 ? Number(value.toPrecision(3)) : rounded;
+    };
+    return { primary: `${displayCube(cubicMeters,3)} m³ total`, values: { "Cube per carton": `${displayCube(each,2)} ${unit}³`, "Cubic meters per carton": `${displayCube(eachMeters,6)} m³`, "Cubic feet per carton": `${displayCube(eachFeet,6)} ft³`, "Carton count": `${cartons}`, "Total cubic feet": `${displayCube(eachFeet * cartons,3)} ft³` } };
   }
 
   function casesPerPallet(input) {

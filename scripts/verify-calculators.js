@@ -125,7 +125,7 @@ const phaseCases = {
   "bundle-packing-cost": [[{items:4,handlingCost:.18,bundleMaterials:.55,minutes:3,hourly:18,currency:"$"},2.17],[{items:1,handlingCost:1,bundleMaterials:0,minutes:0,hourly:0,currency:"$"},1],[{items:1,handlingCost:0,bundleMaterials:0,minutes:0,hourly:0,currency:"$"},0],{items:0,handlingCost:1,bundleMaterials:0,minutes:0,hourly:0,currency:"$"}],
   "master-carton-dimensions": [[{itemLength:8,itemWidth:5,itemHeight:3,columns:3,rows:2,layers:2,clearance:.5,gap:.25,unit:"in"},25.5],[{itemLength:1,itemWidth:1,itemHeight:1,columns:1,rows:1,layers:1,clearance:0,gap:0,unit:"in"},1],[{itemLength:.01,itemWidth:.01,itemHeight:.01,columns:1,rows:1,layers:1,clearance:0,gap:0,unit:"in"},.01],{itemLength:0,itemWidth:1,itemHeight:1,columns:1,rows:1,layers:1,clearance:0,gap:0,unit:"in"}],
   "master-carton-weight": [[{units:12,unitWeight:1.8,tareWeight:2.4,maxWeight:30,weightUnit:"lb"},24],[{units:1,unitWeight:1,tareWeight:0,maxWeight:1,weightUnit:"lb"},1],[{units:1,unitWeight:.01,tareWeight:0,maxWeight:1,weightUnit:"lb"},.01],{units:2,unitWeight:2,tareWeight:0,maxWeight:3,weightUnit:"lb"}],
-  "carton-cube": [[{length:24,width:16,height:12,cartons:20,unit:"in"},1.51],[{length:100,width:100,height:100,cartons:1,unit:"cm"},1],[{length:1,width:1,height:1,cartons:1,unit:"in"},0],{length:0,width:1,height:1,cartons:1,unit:"in"}],
+  "carton-cube": [[{length:24,width:16,height:12,cartons:20,unit:"in"},1.51],[{length:100,width:100,height:100,cartons:1,unit:"cm"},1],[{length:1,width:1,height:1,cartons:1,unit:"in"},0.0000164],{length:0,width:1,height:1,cartons:1,unit:"in"}],
   "cases-per-pallet": [[{palletLength:48,palletWidth:40,caseLength:16,caseWidth:12,layers:5,unit:"in"},45],[{palletLength:10,palletWidth:10,caseLength:5,caseWidth:5,layers:1,unit:"in"},4],[{palletLength:1,palletWidth:1,caseLength:1,caseWidth:1,layers:1,unit:"in"},1],{palletLength:1,palletWidth:1,caseLength:2,caseWidth:2,layers:1,unit:"in"}],
   "pallet-layer-count": [[{cases:86,casesPerLayer:10,maxLayers:10},9],[{cases:20,casesPerLayer:10,maxLayers:2},2],[{cases:1,casesPerLayer:10,maxLayers:1},1],{cases:100,casesPerLayer:10,maxLayers:5}],
   "pallet-height": [[{palletHeight:6,caseHeight:10,layers:6,topAllowance:2,maxHeight:72,unit:"in"},68],[{palletHeight:0,caseHeight:1,layers:1,topAllowance:0,maxHeight:1,unit:"in"},1],[{palletHeight:0,caseHeight:.01,layers:1,topAllowance:0,maxHeight:1,unit:"in"},.01],{palletHeight:1,caseHeight:10,layers:10,topAllowance:0,maxHeight:50,unit:"in"}],
@@ -465,6 +465,16 @@ assert.strictEqual(cubeSmall.values["Cubic meters per carton"], "0.000001 m³");
 assert.strictEqual(cubeSmall.values["Cubic feet per carton"], "0.000035 ft³");
 assert.deepStrictEqual(calculators["carton-cube"](cubeExampleInput), cubeExample);
 checks += 3;
+assert.deepStrictEqual(calculators["carton-cube"]({ length: 10, width: 5, height: 5, cartons: 1, unit: "cm" }), {
+  primary: "0.00025 m³ total",
+  values: { "Cube per carton": "250 cm³", "Cubic meters per carton": "0.00025 m³", "Cubic feet per carton": "0.008829 ft³", "Carton count": "1", "Total cubic feet": "0.009 ft³" }
+});
+assert.strictEqual(cubeSmall.values["Total cubic feet"], "0.0000706 ft³");
+assert.strictEqual(cubeSmall.primary, "0.000002 m³ total");
+const cubeTiny = calculators["carton-cube"]({ length: 0.5, width: 0.5, height: 0.5, cartons: 1, unit: "cm" });
+assert.strictEqual(cubeTiny.values["Cubic meters per carton"], "1.25e-7 m³");
+assert.strictEqual(calculators["carton-cube"]({ length: 10, width: 5, height: 5, cartons: 2, unit: "cm" }).primary, "0.001 m³ total");
+checks += 5;
 
 // Pallet-height decimal equality: independently specified decimal totals.
 const heightEngine = calculators["pallet-height"];
