@@ -48,3 +48,9 @@
 1. Retain exact footprint and true overhang regressions; investigate new reproducible cases, not existing green pages.
 2. Compare date-aligned carton/pallet search data where available; monitor Film discovery to crawl/search without claiming a newly detected blocking defect.
 3. Resume broad genuinely new workflow discovery when no higher-priority supported problem remains; retain completed/excluded families.
+
+## Deployment closing
+
+- Implementation `0e206e1212eb5cd9a32d02b30d4b477a5dd3357e` pushed normally; all three Git refs matched and main was clean. Pages [48011203699](https://github.com/canghun13/packpreptools/actions/runs/48011203699) completed/success for the implementation SHA.
+- Actual production **1440 / 390**: both tools passed six cases and Reset/default rerun. The first browser visit reused old HTML; normal reload refreshed the asset key, and the full rerun passed. Mobile menu, five calculator and four layout regressions, screenshot and zero detected layout or console issues confirmed. No unrelated cache/settings changes.
+- Both operating HTML files and versioned JS returned HTTPS200 and normalized exact content; homepage badge markup exact with five anchors and the same SHA above. Temporary browser/viewport and loopback server cleaned up. This closing is docs only; final commit and Pages status are reported after observation.

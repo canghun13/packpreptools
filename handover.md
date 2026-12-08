@@ -2865,3 +2865,9 @@ git status
 - **FIX — technical defect corrected.** 실제 운영 390에서 79.8×80 / 26.6×40 cm 6개가 이진 부동소수점 내림 때문에 4, Utilization도 잘못된 reference. 47.4×39.2 / 15.8×19.6 6개는 정확 면적 일치인데 잘못 과면적으로 거부. 검증된 Number의 소수 표현을 공통 BigInt 스케일로 변환해 그리드·면적 비교와 표시 반올림에 사용. 실제 초과·기존 정수 검증·기본값/출력/단위 유지. 혼합 배치나 물리 승인 아님. HTML 2개 검토일/캐시 `20261208-pallet-decimal-grid`만 변경, 나머지 HTML/전역 CSS/SEO/sitemap 불변.
 - RED fixture 입증, 신규 21개 named + 5,760 integer-oracle 경계, 자동 42엔진/164999 checks, Workflow46, Film30, build/static/content/responsive/diff PASS. local 1440/1280/1024/900/768/600/480/390에서 각 도구 6개 및 Reset/재실행 PASS; 콘솔 오류·감지 넘침/잘림/겹침 0. 대표 계산기5/홈/Tools/Guide/Ref 390 회귀 PASS. 관리 배지5 normalized exact, SHA256 `d8d3f76a3cf30bda883237d3e48bf55d767c8a41dc7a8741ddc3325190a8326f`.
 - 신규 확장 미실시(Priority A), 새 NO-GO 아님. 최신 클러스터 Nov6 Film & Seal, 이전 Existing Upgrade Nov30 Cube, Nov6 44-family 및 이전 exclusion/HOLD/NO-GO 기록 유지. 다음: 팔레트 경계 회귀, 일치기간 검색 및 Film crawl→노출, 우선 결함 없을 때 broad discovery. 배포/운영 검증 실측은 closing에 기록.
+
+### 2026-12-08 — Pallet footprint deployment closing
+
+- 구현 `0e206e1212eb5cd9a32d02b30d4b477a5dd3357e` 정상 push, local/tracking/actual remote 일치, clean 0/0. [Pages 48011203699](https://github.com/canghun13/packpreptools/actions/runs/48011203699) completed/success SHA 일치.
+- 운영 실제 1440/390 양쪽 도구 6개 및 Reset/default 정상, 최초 옛 HTML 캐시는 정상 새로고침 후 새 버전으로 재검증. 운영 390 기존 5계산/4레이아웃/메뉴 PASS, 측정 오류·콘솔 오류/경고 0. 운영 모바일 screenshot 저장소 외부 저장, HTML2·versioned JS normalized exact, 배지5 동일 순서·원문. 임시 viewport/tab/loopback 정리.
+- 이 closing은 문서만 변경. 최종 문서 SHA와 Pages 및 세 ref/clean 상태는 최종 보고에서 실측. 기능 구현 기준 위 SHA.
