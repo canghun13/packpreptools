@@ -2855,3 +2855,13 @@ git status
 - 구현 `36f12f6f61ba9928ac441f3fc48ef2a0e8e33af1` 정상 push, origin/main/actual remote/local 일치·clean. Pages [46382025545](https://github.com/canghun13/packpreptools/actions/runs/46382025545) 성공/구현 SHA 일치.
 - 실제 운영 1440/390에서 소량·기본·경계·오류 6개 및 Reset/재실행 PASS, 모바일 메뉴 정상, 측정 넘침/잘림/겹침과 콘솔 오류/경고 0. 운영 390px 스크린샷 저장소 외부 저장. Production HTML/버전 JS HTTPS200 및 로컬과 line-ending-normalized exact; 홈페이지 사용자 배지 5개 운영 원문 일치.
 - 이 closing은 문서만 변경. 다음 세션은 최신 main에서 시작, 기능 변경 기준은 위 구현 SHA. 최종 문서 SHA와 Pages는 최종 보고에서 실측.
+
+## 2026-12-08 — Weekly FIX: pallet footprint 정확한 소수 경계
+
+- 상세 `research/weekly-growth-review-2026-12-08.md`. 현 세션 첨부 6개 전부 읽음. 시작 main/clean, local HEAD = origin/main = actual remote main `4c00961c8d2391fd8e1241ad80ea8d3f2fce3a26`, 실제 ref 확인 후 fetch, ahead/behind 0/0, pull/설치/덮어쓰기 없음. 첫 Pages 46382448926 성공/SHA 일치. 90 HTML/89 indexable/42 계산/4 기록/4 Film/15 Guide/13 Ref/12 기타/11 JS 유지.
+- GSC 9/7–12/6 0click/133imp/78.53. 동일 export 11/30–12/6 0/3 vs 11/23–29 0/11. 이전 154는 다른 rolling window. Coverage 9/14–12/4 Discovered41 그대로, Crawled37→46, 최종 crawl 최고 날짜는 9/28. Film 5URL 전부 Discovered 그대로, Performance page row는 Home만. 숫자만으로 새 deindex·장애 단정 없음.
+- Bing 기간 미표기 Page62/18/1123/5.37, Keyword681/18/919/5.33, 미파싱 0. Count0/218, Dimensions2/150, Cube5/145, Weight2/52, CasePack0/52, CasesPerPallet0/30. GA4 11/10–12/7 활성304/신규303/5.63s/1,194events; Direct296/308, Bing4/5, Google 행 없음. 날짜 불일치/Direct/QA로 성장 인과 없음.
+- 대표 live HTTPS200/selfcanonical/noindex·XRobots 없음, HTTP301, robots Allow, 정상·모의 Googlebot Cases 동일, graph89/orphan0/depth2. site-side indexing 결함 증거 없음.
+- **FIX — technical defect corrected.** 실제 운영 390에서 79.8×80 / 26.6×40 cm 6개가 이진 부동소수점 내림 때문에 4, Utilization도 잘못된 reference. 47.4×39.2 / 15.8×19.6 6개는 정확 면적 일치인데 잘못 과면적으로 거부. 검증된 Number의 소수 표현을 공통 BigInt 스케일로 변환해 그리드·면적 비교와 표시 반올림에 사용. 실제 초과·기존 정수 검증·기본값/출력/단위 유지. 혼합 배치나 물리 승인 아님. HTML 2개 검토일/캐시 `20261208-pallet-decimal-grid`만 변경, 나머지 HTML/전역 CSS/SEO/sitemap 불변.
+- RED fixture 입증, 신규 21개 named + 5,760 integer-oracle 경계, 자동 42엔진/164999 checks, Workflow46, Film30, build/static/content/responsive/diff PASS. local 1440/1280/1024/900/768/600/480/390에서 각 도구 6개 및 Reset/재실행 PASS; 콘솔 오류·감지 넘침/잘림/겹침 0. 대표 계산기5/홈/Tools/Guide/Ref 390 회귀 PASS. 관리 배지5 normalized exact, SHA256 `d8d3f76a3cf30bda883237d3e48bf55d767c8a41dc7a8741ddc3325190a8326f`.
+- 신규 확장 미실시(Priority A), 새 NO-GO 아님. 최신 클러스터 Nov6 Film & Seal, 이전 Existing Upgrade Nov30 Cube, Nov6 44-family 및 이전 exclusion/HOLD/NO-GO 기록 유지. 다음: 팔레트 경계 회귀, 일치기간 검색 및 Film crawl→노출, 우선 결함 없을 때 broad discovery. 배포/운영 검증 실측은 closing에 기록.

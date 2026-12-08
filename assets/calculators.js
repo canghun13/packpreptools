@@ -470,17 +470,46 @@
     return { primary: `${displayCube(cubicMeters,3)} m³ total`, values: { "Cube per carton": `${displayCube(each,2)} ${unit}³`, "Cubic meters per carton": `${displayCube(eachMeters,6)} m³`, "Cubic feet per carton": `${displayCube(eachFeet,6)} ft³`, "Carton count": `${cartons}`, "Total cubic feet": `${displayCube(eachFeet * cartons,3)} ft³` } };
   }
 
+  function palletFootprint(input) {
+    // Put the validated decimal dimensions on one exact integer scale.
+    // Neither a just-under-integer quotient nor a just-over-100% area can
+    // arise from binary rounding here. No physical clearance is added.
+    const dimensions = [
+      ["palletLength", "Pallet length"], ["palletWidth", "Pallet width"],
+      ["caseLength", "Case length"], ["caseWidth", "Case width"]
+    ].map(([key, label]) => {
+      const value = positive(input[key], label, { max: 10000 });
+      const [coefficient, exponent = "0"] = String(value).split("e");
+      const [whole, fraction = ""] = coefficient.split(".");
+      return { digits: BigInt(whole + fraction), power: Number(exponent) - fraction.length };
+    });
+    const power = Math.min(0, ...dimensions.map((dimension) => dimension.power));
+    const [palletL, palletW, caseL, caseW] = dimensions.map(({ digits, power: dimensionPower }) =>
+      digits * 10n ** BigInt(dimensionPower - power));
+    const straight = (palletL / caseL) * (palletW / caseW);
+    const rotated = (palletL / caseW) * (palletW / caseL);
+    return {
+      perLayer: rotated > straight ? rotated : straight,
+      orientation: rotated > straight ? "Rotated grid" : "Straight grid",
+      palletArea: palletL * palletW,
+      caseArea: caseL * caseW,
+      areaScale: 10n ** BigInt(-2 * power)
+    };
+  }
+
+  // Quantize a nonnegative fraction in integer arithmetic, then format.
+  function palletDecimal(numerator, denominator, places) {
+    const scale = 10n ** BigInt(places);
+    return Number((2n * numerator * scale + denominator) / (2n * denominator)) / Number(scale);
+  }
+
   function casesPerPallet(input) {
-    const palletL = positive(input.palletLength, "Pallet length", { max: 10000 });
-    const palletW = positive(input.palletWidth, "Pallet width", { max: 10000 });
-    const caseL = positive(input.caseLength, "Case length", { max: 10000 });
-    const caseW = positive(input.caseWidth, "Case width", { max: 10000 });
+    const { perLayer, orientation } = palletFootprint(input);
     const layers = whole(input.layers, "Layer count", { max: 10000 });
-    const straight = Math.floor(palletL/caseL)*Math.floor(palletW/caseW);
-    const rotated = Math.floor(palletL/caseW)*Math.floor(palletW/caseL);
-    const perLayer = Math.max(straight, rotated);
-    if (perLayer < 1) throw new Error("The case footprint does not fit on the pallet.");
-    return { primary: `${perLayer * layers} cases`, values: { "Cases per layer": `${perLayer}`, "Layers": `${layers}`, "Orientation": rotated > straight ? "Rotated grid" : "Straight grid" } };
+    if (perLayer === 0n) throw new Error("The case footprint does not fit on the pallet.");
+    const total = perLayer * BigInt(layers);
+    if (total > BigInt(Number.MAX_SAFE_INTEGER)) throw new Error("The case count is too large to calculate reliably. Check the footprint dimensions.");
+    return { primary: `${total} cases`, values: { "Cases per layer": `${perLayer}`, "Layers": `${layers}`, "Orientation": orientation } };
   }
 
   function palletLayerCount(input) {
@@ -507,27 +536,23 @@
   }
 
   function palletUtilization(input) {
-    const palletL = positive(input.palletLength, "Pallet length", { max: 10000 });
-    const palletW = positive(input.palletWidth, "Pallet width", { max: 10000 });
-    const caseL = positive(input.caseLength, "Case length", { max: 10000 });
-    const caseW = positive(input.caseWidth, "Case width", { max: 10000 });
+    const { perLayer: simpleGrid, palletArea, caseArea, areaScale } = palletFootprint(input);
     const cases = whole(input.casesPerLayer, "Cases per layer", { max: 1000000 });
-    const rate = caseL * caseW * cases / (palletL*palletW) * 100;
-    if (rate > 100) throw new Error("Entered case footprints exceed the pallet footprint.");
-    const straight = Math.floor(palletL / caseL) * Math.floor(palletW / caseW);
-    const rotated = Math.floor(palletL / caseW) * Math.floor(palletW / caseL);
-    const simpleGrid = Math.max(straight, rotated);
-    if (simpleGrid < 1) throw new Error("The case footprint does not fit on the pallet in either orthogonal orientation.");
-    const patternCheck = cases > simpleGrid
+    const count = BigInt(cases);
+    const usedArea = caseArea * count;
+    if (usedArea > palletArea) throw new Error("Entered case footprints exceed the pallet footprint.");
+    if (simpleGrid === 0n) throw new Error("The case footprint does not fit on the pallet in either orthogonal orientation.");
+    if (simpleGrid > BigInt(Number.MAX_SAFE_INTEGER)) throw new Error("The case count is too large to calculate reliably. Check the footprint dimensions.");
+    const patternCheck = count > simpleGrid
       ? `Review — ${cases} entered exceeds the ${simpleGrid}-case simple-grid reference; verify a mixed-orientation or engineered pattern.`
-      : cases === simpleGrid
+      : count === simpleGrid
         ? "Matches the single-orientation simple-grid reference."
         : `Below the ${simpleGrid}-case simple-grid reference.`;
     return {
-      primary: `${round(rate,1)}% footprint utilization`,
+      primary: `${palletDecimal(usedArea * 100n, palletArea, 1)}% footprint utilization`,
       values: {
-        "Used footprint": `${round(caseL*caseW*cases,2)} ${input.unit || "in"}²`,
-        "Unused footprint": `${round(palletL*palletW-caseL*caseW*cases,2)} ${input.unit || "in"}²`,
+        "Used footprint": `${palletDecimal(usedArea, areaScale, 2)} ${input.unit || "in"}²`,
+        "Unused footprint": `${palletDecimal(palletArea - usedArea, areaScale, 2)} ${input.unit || "in"}²`,
         "Simple-grid reference": `${simpleGrid} cases/layer`,
         "Pattern check": patternCheck
       }

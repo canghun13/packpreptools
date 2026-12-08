@@ -257,7 +257,7 @@ const phaseTools = [
 }));
 tools.push(...phaseTools);
 
-phaseTools.find(({ slug }) => slug === "pallet-utilization").reviewed = "August 24, 2026";
+phaseTools.find(({ slug }) => slug === "pallet-utilization").reviewed = "December 8, 2026";
 phaseTools.find(({ slug }) => slug === "master-carton-dimensions").reviewed = "November 3, 2026";
 phaseTools.find(({ slug }) => slug === "pallet-height").reviewed = "November 10, 2026";
 phaseTools.find(({ slug }) => slug === "master-carton-dimensions").example = "A 3 × 2 × 2 layout holds 12 finished 8 × 5 × 3 in packs. With 0.25 in between units and 0.5 in clearance at each wall: length = 8 × 3 + 0.25 × 2 + 2 × 0.5 = 25.5 in; width = 5 × 2 + 0.25 × 1 + 2 × 0.5 = 11.25 in; height = 3 × 2 + 0.25 × 1 + 2 × 0.5 = 7.25 in. These are minimum internal dimensions for the chosen layout, not external carton dimensions or a guarantee of physical fit.";
@@ -268,6 +268,7 @@ phaseTools.find(({ slug }) => slug === "carton-count").reviewed = "October 23, 2
 phaseTools.find(({ slug }) => slug === "carton-count").example = "For 125 units at 24 units per carton, 5 full cartons hold 120 units and 1 partial carton holds the remaining 5. Plan 6 cartons in total, with 19 unused unit places in the final carton (144 total capacity minus 125 required). For an exact 48-unit run at the same case pack, plan 2 full cartons and 0 partial cartons: the final carton holds 24 units and has 0 unused capacity.";
 phaseTools.find(({ slug }) => slug === "carton-count").exampleNote = "Enter whole counts: units required from 1 to 100,000,000 and units per carton from 1 to 1,000,000. Do not enter a fractional unit or an average case quantity.";
 phaseTools.find(({ slug }) => slug === "carton-cube").reviewed = "November 30, 2026";
+phaseTools.find(({ slug }) => slug === "cases-per-pallet").reviewed = "December 8, 2026";
 phaseTools.find(({ slug }) => slug === "carton-cube").example = "One 24 × 16 × 12 in carton has 4,608 in³ of external cube: 4,608 ÷ 1,728 ≈ 2.666667 ft³, or about 0.075512 m³ (CBM). Twenty identical cartons total 53.333 ft³ and 1.510 m³. The totals use unrounded per-carton volumes.";
 
 const qualityTools = [
@@ -1898,7 +1899,7 @@ const stripAfterPrefixTools = new Set(["master-carton-dimensions", "master-carto
 
 function calculatorPage(tool) {
   const countFields = wholeCountFields[tool.slug] || {};
-  if (Object.keys(countFields).length && !["carton-cube", "carton-count", "master-carton-weight", "master-carton-dimensions", "pallet-height"].includes(tool.slug)) tool.reviewed = "October 9, 2026";
+  if (Object.keys(countFields).length && !["carton-cube", "carton-count", "master-carton-weight", "master-carton-dimensions", "pallet-height", "cases-per-pallet", "pallet-utilization"].includes(tool.slug)) tool.reviewed = "October 9, 2026";
   const file = `tools/${tool.slug}.html`;
   const title = tool.title;
   const schema = {
@@ -1941,6 +1942,7 @@ function calculatorPage(tool) {
     : tool.slug === "pallet-height" ? "20261110-height-ceiling"
     : tool.slug === "carton-count" ? "20261023-carton-count"
     : tool.slug === "carton-cube" ? "20261130-cube-small-volume"
+    : ["cases-per-pallet", "pallet-utilization"].includes(tool.slug) ? "20261208-pallet-decimal-grid"
     : Object.keys(countFields).length ? "20261009-discrete-counts"
     : adhesiveTools.some(({ slug }) => slug === tool.slug)
     ? "20260827-adhesive"

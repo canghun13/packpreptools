@@ -193,6 +193,72 @@ assert.strictEqual(palletPatternBelow.values["Pattern check"], "Below the 9-case
 checks += 1;
 throws("pallet-utilization", { palletLength:10, palletWidth:10, caseLength:12, caseWidth:4, casesPerLayer:1, unit:"in" });
 
+const exactDecimalGrid = { palletLength:79.8, palletWidth:80, caseLength:26.6, caseWidth:40, unit:"cm" };
+const matchesGrid = "Matches the single-orientation simple-grid reference.";
+for (const [footprint, orientation] of [
+  [exactDecimalGrid, "Straight grid"],
+  [{ ...exactDecimalGrid, palletLength:80, palletWidth:79.8 }, "Rotated grid"],
+  [{ palletLength:47.4, palletWidth:39.2, caseLength:15.8, caseWidth:19.6, unit:"in" }, "Straight grid"],
+  [{ palletLength:0.0000006, palletWidth:0.0000008, caseLength:0.0000002, caseWidth:0.0000004, unit:"cm" }, "Straight grid"]
+]) {
+  assert.deepStrictEqual(calculators["cases-per-pallet"]({ ...footprint, layers:2 }), {
+    primary:"12 cases", values:{ "Cases per layer":"6", Layers:"2", Orientation:orientation }
+  });
+  const utilization = calculators["pallet-utilization"]({ ...footprint, casesPerLayer:6 });
+  assert.strictEqual(utilization.primary, "100% footprint utilization");
+  assert.strictEqual(utilization.values["Unused footprint"], `0 ${footprint.unit}²`);
+  assert.strictEqual(utilization.values["Pattern check"], matchesGrid);
+  checks += 4;
+}
+const trueOverhang = { ...exactDecimalGrid, caseLength:26.600000000001 };
+assert.strictEqual(calculators["cases-per-pallet"]({ ...trueOverhang, layers:1 }).primary, "4 cases");
+assert.throws(() => calculators["pallet-utilization"]({ ...trueOverhang, casesPerLayer:6 }), /exceed the pallet footprint/);
+assert.throws(() => calculators["cases-per-pallet"]({ palletLength:10, palletWidth:10, caseLength:10.000000000001, caseWidth:10, layers:1 }), /does not fit/);
+checks += 3;
+
+for (const name of ["cases-per-pallet", "pallet-utilization"]) {
+  assert.throws(() => calculators[name]({
+    palletLength:100, palletWidth:100, caseLength:1e-10, caseWidth:1e-10, layers:1, casesPerLayer:1
+  }), /case count is too large/);
+  checks += 1;
+}
+
+// Independent grid oracle: count successive integer-millimetre positions
+// before converting dimensions to decimal centimetres for the tools.
+function countGridPositions(pallet, size) {
+  let count = 0;
+  for (let end = size; end <= pallet; end += size) count += 1;
+  return count;
+}
+let footprintBoundaryChecks = 0;
+for (let length = 251; length <= 290; length += 1) {
+  const width = 387;
+  for (let across = 2; across <= 5; across += 1) {
+    for (let deep = 2; deep <= 4; deep += 1) {
+      for (const offset of [-1, 0, 1]) {
+        const pL = length * across + offset;
+        const pW = width * deep;
+        const straight = countGridPositions(pL, length) * countGridPositions(pW, width);
+        const rotated = countGridPositions(pL, width) * countGridPositions(pW, length);
+        const expected = Math.max(straight, rotated);
+        const input = { palletLength:pL/10, palletWidth:pW/10, caseLength:length/10, caseWidth:width/10, unit:"cm" };
+        for (const footprint of [input, { ...input, palletLength:input.palletWidth, palletWidth:input.palletLength }]) {
+          const result = calculators["cases-per-pallet"]({ ...footprint, layers:2 });
+          assert.strictEqual(result.primary, `${expected * 2} cases`);
+          if (offset < 0) {
+            assert.throws(() => calculators["pallet-utilization"]({ ...footprint, casesPerLayer:across * deep }), /exceed the pallet footprint/);
+          } else {
+            assert.strictEqual(calculators["pallet-utilization"]({ ...footprint, casesPerLayer:expected }).values["Pattern check"], matchesGrid);
+          }
+          footprintBoundaryChecks += 2;
+        }
+      }
+    }
+  }
+}
+checks += footprintBoundaryChecks;
+console.log(`PALLET FOOTPRINT GRID PASS — ${footprintBoundaryChecks} integer-oracle boundary checks`);
+
 primary("shipping-damage-rate", { shipments: 1250, damaged: 14 }, 1.12, 0.001, "observed rate");
 primary("shipping-damage-rate", { shipments: 100, damaged: 0 }, 0, 0.001, "zero-damage boundary");
 throws("shipping-damage-rate", { shipments: 10, damaged: 11 });
