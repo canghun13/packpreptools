@@ -250,12 +250,12 @@ for (const file of htmlFiles) {
     }
   }
   if (name.startsWith("guides/")) {
-    ["prepare", "scenario", "decisions", "mistakes", "closeout", "evidence", "checklist"].forEach((id) => {
+    ["prepare", "scenario", "decisions", "mistakes", "closeout", "checklist"].forEach((id) => {
       if (!html.includes(`id="${id}"`)) fail(`${name}: guide section #${id} missing.`);
     });
   }
   if (name.startsWith("reference/")) {
-    ["overview", "definitions", "example", "differences", "use", "maintenance", "verification"].forEach((id) => {
+    ["overview", "definitions", "example", "differences", "use", "verification"].forEach((id) => {
       if (!html.includes(`id="${id}"`)) fail(`${name}: reference section #${id} missing.`);
     });
   }

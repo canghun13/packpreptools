@@ -2853,3 +2853,12 @@ git status
   - 길이 입력 설명 "…surface named here…" → "Enter … in the selected unit. Use a measured value where you can, and keep every length field in the same unit."
 - `scripts/qa.js`: 6쪽에만 있던 금지 규칙을 모든 tools/ 페이지로 확대.
 - 결과: 해당 문구 0쪽(이전 34~38쪽). 변경 HTML 36개, 계산·JS·CSS·URL·sitemap 불변. `npm test` 전부 PASS, 로컬 390/1440 전 90쪽 렌더·기본값 계산 이상 0.
+
+## 2026-12-22 — Guide·Reference 템플릿 채움 문단 제거, 비용 Guide 역할 분리
+
+- Guide 14쪽(sectionNotes 없는 기본 경로): 각 섹션 뒤 "In <Guide>, document the <heading> choice…" 문장, "Close <Guide> only after…" 문장, 제목만 바꿔 끼운 "Evidence, ownership, and review triggers" 섹션(+목차 링크) 제거. "<Guide> planning note: validate the <Guide> method…" → "Test first: try this method on your real product before you adopt it." 개별 sectionNotes/evidence가 있는 Guide는 그대로.
+- Reference 12쪽(maintenance 없는 기본 경로): 문법이 깨진 "Record structure and maintenance" 섹션(+목차 링크) 제거, reference note를 짧은 "Check the source" 문구로 교체. Master Carton Terms는 개별 문단 유지.
+- `scripts/qa.js`: Guide 필수 섹션에서 evidence, Reference 필수 섹션에서 maintenance 제외.
+- 비용 Guide 2개는 URL 유지, 도입 문단으로 역할 분리 + 상호 링크: How to Reduce = 팩 방식 1개의 주문당 원가 분해 / Checklist = 전체 SKU·자재 정기 점검.
+- 결과: 위 채움 문구 0쪽. 단어 수 경고(QA 경고일 뿐 실패 아님)가 Guide 13쪽(386–544단어), Reference 9쪽(369–417단어)에 생겼다. 채움 대신 실제 내용(실측 예시, 수치 표)을 더해 보강하는 것이 다음 콘텐츠 작업 후보다.
+- `npm test` 전부 PASS, 로컬 390/1440 전 90쪽 이상 0.

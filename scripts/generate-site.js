@@ -1075,7 +1075,7 @@ const guides = [
     slug: "reduce-packaging-cost",
     title: "How to Reduce Packaging Cost per Order",
     description: "Break packaging cost into materials, waste, and labor before changing a pack method.",
-    intro: "The cheapest component is not always the lowest-cost pack. A reliable comparison includes material use, avoidable waste, and hands-on packing time.",
+    intro: "The cheapest component is not always the lowest-cost pack. This guide works on one pack method at a time: break its cost per order into material use, avoidable waste, and hands-on packing time before you change anything. For a review of the whole operation, use the <a href=\"/guides/packaging-cost-reduction-checklist.html\">Packaging Cost Reduction Checklist</a>.",
     sections: [
       ["Build a per-order baseline", "List the container, cushioning, tape, labels, inserts, and other consumables. Add labor minutes using a consistent loaded hourly rate. Keep postage separate so packaging changes remain visible."],
       ["Measure actual use", "Weigh or count materials across a representative batch instead of relying on catalog assumptions. Record rework, damaged supplies, and roll or sheet remnants in a waste allowance."],
@@ -1114,7 +1114,7 @@ guides.push(
     checklist: ["Confirm carton and environment.", "Choose the seal pattern.", "Measure overhang and total length.", "Inspect adhesion after conditioning."], related: "/tools/tape-usage.html"
   },
   {
-    slug: "packaging-cost-reduction-checklist", title: "Packaging Cost Reduction Checklist", description: "Audit material, labor, waste, inventory, and shipment-size changes without weakening the pack.", intro: "Cost reduction works best as a controlled comparison with protection and service outcomes held visible.",
+    slug: "packaging-cost-reduction-checklist", title: "Packaging Cost Reduction Checklist", description: "Audit material, labor, waste, inventory, and shipment-size changes without weakening the pack.", intro: "Use this checklist for a periodic review across all SKUs, variants, and stocked materials, so you can rank where savings are largest before testing a change. To cost a single pack method in detail, start with <a href=\"/guides/reduce-packaging-cost.html\">How to Reduce Packaging Cost per Order</a>.",
     sections: [["Establish the baseline", "Record material quantity, price, waste, pack time, finished dimensions, damage, and rework for the same SKU and order mix."],["Find the constraint", "Look for excess size, too many variants, overuse, slow retrieval, repeated decisions, avoidable setup, and obsolete stock. Rank by annual impact."],["Run a controlled trial", "Change one pack method, define the sample and acceptance checks, and compare total cost. Include training, equipment, storage, and transition waste."],["Release and monitor", "Update instructions, inventory parameters, and calculators only after approval. Watch damage, returns, throughput, and supplier variation."]],
     checklist: ["Use a comparable baseline.", "Include labor and waste.", "Retest finished dimensions.", "Monitor protection outcomes."], related: "/tools/monthly-packaging-spend.html"
   },
@@ -2112,6 +2112,33 @@ function applyArticleOverrides(body, item, kind, guideDetail, referenceDetail) {
     updated = updated.replace(
       `<div class="caution"><strong>${item.title} planning note:</strong> validate the ${item.title} method with the actual product, materials, handling path, and current shipping requirements.</div>`,
       `<div class="caution"><strong>Prototype verification:</strong> ${guideDetail.note}</div>`
+    );
+  }
+  if (kind === "Guides" && !guideDetail.sectionNotes) {
+    // Default guides: drop generated filler that only repeats the title and headings.
+    item.sections.forEach(([heading]) => {
+      updated = updated.replace(`<p>In ${item.title}, document the ${heading.toLowerCase()} choice, its measured basis, and any exception that changes the standard procedure.</p>`, "");
+    });
+    updated = updated.replace(
+      `<p>Close ${item.title} only after its physical result, controlled instruction, and recorded measurements agree with the decision criteria above.</p>`,
+      ""
+    );
+    if (!guideDetail.evidence) {
+      updated = updated.replace('<li><a href="#evidence">Evidence and review</a></li>', "");
+      updated = updated.replace(/<h2 id="evidence">[\s\S]*?(?=<h2 id="checklist">)/, "");
+    }
+    updated = updated.replace(
+      `<div class="caution"><strong>${item.title} planning note:</strong> validate the ${item.title} method with the actual product, materials, handling path, and current shipping requirements.</div>`,
+      '<div class="caution"><strong>Test first:</strong> try this method on your real product before you adopt it.</div>'
+    );
+  }
+  if (kind === "Reference" && !referenceDetail.maintenance) {
+    // Default references: the generic maintenance block was title-substituted filler with broken grammar.
+    updated = updated.replace('<li><a href="#maintenance">Record and maintenance</a></li>', "");
+    updated = updated.replace(/<h2 id="maintenance">[\s\S]*?(?=<h2 id="verification">)/, "");
+    updated = updated.replace(
+      `<div class="caution"><strong>${item.title} reference note:</strong> recheck every changing ${item.title} value in the current supplier, carrier, marketplace, facility, or regulatory source before operational use.</div>`,
+      '<div class="caution"><strong>Check the source:</strong> confirm changing values with the current supplier, carrier, or official document.</div>'
     );
   }
   if (kind === "Reference" && referenceDetail.maintenance) {
