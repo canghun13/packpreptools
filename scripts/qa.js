@@ -322,6 +322,12 @@ for (const url of sitemapUrls) if (!indexableCanonicals.includes(url)) fail(`sit
 
 const robots = fs.readFileSync(path.join(ROOT, "robots.txt"), "utf8");
 if (!robots.includes(`Sitemap: ${SITE}/sitemap.xml`)) fail("robots.txt: sitemap link missing or incorrect.");
+
+const pagesConfigPath = path.join(ROOT, "_config.yml");
+const pagesConfig = fs.existsSync(pagesConfigPath) ? fs.readFileSync(pagesConfigPath, "utf8") : "";
+for (const internal of ["handover.md", "README.md", "research", "scripts", "package.json"]) {
+  if (!pagesConfig.includes(`  - ${internal}`)) fail(`_config.yml: internal path ${internal} must be excluded from the published site.`);
+}
 const llms = fs.readFileSync(path.join(ROOT, "llms.txt"), "utf8");
 for (const file of [...toolFiles, ...guideFiles, ...referenceFiles]) {
   const url = pageUrlForQa(rel(file));

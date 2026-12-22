@@ -1,0 +1,10 @@
+# GitHub Pages build settings.
+# The public site is the pre-generated static HTML in this repository.
+# Internal working files stay in Git but are not published to packpreptools.com.
+exclude:
+  - handover.md
+  - README.md
+  - research
+  - scripts
+  - package.json
+  - package-lock.json

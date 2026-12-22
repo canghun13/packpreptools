@@ -37,38 +37,29 @@
 
 ## 2. 현재 저장소 상태
 
-2026-08-13 Pack Instruction & Job Release workflow cluster 확장 기준:
+2026-12-22 기준 (Claude 인수 후 실측). 이 절은 항상 최신 상태로 덮어쓴다. 과거 수치는 §14 이후 날짜별 기록에 남긴다.
 
-- 실제 공개 HTML 76개
-- 기본·허브·기타 페이지 10개
-- Tool page 40개: 계산기 36개 + workflow Tool 4개
-- Guides 14개
-- Reference 12개
-- 공통 스타일: `assets/styles.css`
-- 공통 UI 동작: `assets/site.js`
-- 계산 로직: `assets/calculators.js`
-- workflow logic: `assets/workflow-tools.js`
-- 정적 페이지 생성기: `scripts/generate-site.js`
-- 자동 QA: `scripts/qa.js`
-- 계산 검증: `scripts/verify-calculators.js`
-- workflow 검증: `scripts/verify-workflow-tools.js`
-- 검색·크롤링 파일: `robots.txt`, `sitemap.xml`, `llms.txt`
-- 유지 파일: `CNAME`, `README.md`, `handover.md`
+- 공개 HTML 90개 = 색인 89개 + 404(noindex) 1개
+- 기본·허브·기타 12개: Home, Tools, Guides, Reference, About, Contact, Privacy, 404, 허브 4개(quality, adhesive, pack-instructions, film-testing)
+- Tool 50개 = 계산기 42 + 기록(workflow) Tool 4 + Film 시험 Tool 4
+- Guides 15개, Reference 13개, JavaScript 11개
+- 원본: `scripts/generate-site.js`(+ `scripts/film-test-content.js`, `scripts/film-test-pages.js`). HTML을 직접 고치지 말고 생성기를 고친 뒤 `npm run build`
+- 계산 로직: `assets/calculators.js`, `assets/workflow-tools.js`, `assets/film-tests.js`
+- 검증: `npm test` (qa + calculators + workflows + film)
+- 배포: GitHub Pages(classic, Jekyll 처리) → Cloudflare. `_config.yml`의 `exclude`로 handover.md, README.md, research, scripts, package.json은 도메인에 게시하지 않는다(2026-12-22 추가, QA가 검사)
+- 수익화 목표: Google AdSense 신청 예정. 광고 코드·ads.txt는 승인 후 실제 게시자 ID를 받은 뒤에만 추가한다
 
-### 현재 상태 판정
+### 핵심 보호 규칙 (흩어진 기록에서 모음)
 
-- Phase 1 Foundation·디자인 차별화, Phase 2·3 기능/콘텐츠 확장, Packaging Quality & Damage Control과 Pack Instruction & Job Release 소규모 cluster 추가 완료
-- GitHub `main` 배포 상태는 아래 최신 작업 기록을 우선 확인
-- GitHub Pages / Cloudflare 실도메인 상태는 아래 최신 작업 기록을 우선 확인
-- 모든 공개 HTML에 고유 SEO 메타데이터, Open Graph, favicon, GA4, 정적 JSON-LD 적용
-- 자동 QA, 계산기 36개·독립 검사 181개, workflow Tool 4개·검사 46개, 신규·핵심 회귀 페이지의 5개 반응형 폭 브라우저 QA 통과
-- HIGH 위험 0
-
----
+- 홈페이지 footer 뒤 디렉토리 배지 5개(KittyLaunch, sellwithboost, twelve.tools, findly.tools, BoostDomainRating)는 사용자 관리 영역. 수정·삭제·재배치 금지. 생성기가 기존 블록을 그대로 재사용하고 다르면 중단한다
+- 도메인, 브랜드, GA4 ID, 연락 이메일 변경 금지. 프레임워크·유료 서비스 도입 금지(§1)
+- 계산 결과는 계획용 추정치. 운송사 요금·인증·합격 판정을 주지 않는다
 
 ## 3. 사이트 목적
 
 Pack Prep Tools는 온라인 판매자, 소형 브랜드, Etsy·Shopify·eBay·Amazon 판매자와 소규모 포장 작업자가 완성된 상품을 포장하고 출고 준비할 때 사용하는 계산기 및 참고 자료 사이트다.
+
+> 실제 범위는 이후 소규모 포장·출고 운영(Quality, Pack Instruction, Hot-melt Adhesive, Film & Seal 시험 데이터)까지 확장됐다. 새 도구는 이 확장 범위 안에서만 검토한다.
 
 ### 핵심 범위
 
@@ -526,33 +517,7 @@ Guide / Reference:
 
 ## 13. 현재 작업
 
-### 작업
-
-62개 공개 HTML 전수 콘텐츠 감사 및 콘텐츠 포함 1차 완성
-
-### 권장 모델
-
-Sol
-
-### 추론 강도
-
-중간
-
-### 완료 조건
-
-- [x] 공개 HTML 62개 유지
-- [x] 계산기 32개 고유 본문 보강
-- [x] Guides 12개 독립 실무 문서 수준으로 보강
-- [x] Reference 10개 정의·구분·예제·사용 절차 보강
-- [x] 새 페이지·URL 변경 없음
-- [x] 범용 긴 문장·문단 반복 0
-- [x] 자동 QA 및 콘텐츠 QA PASS
-- [x] 계산 검증 160개 PASS
-- [x] 공개 HTML 62개 × 1440 / 1280 / 1024 / 768 / 390 브라우저 QA PASS
-- [x] Calculate / Reset / 오류 처리 32개 PASS
-- [x] 기존 디자인·공식·입출력 ID·SEO·GA4 보존
-- [x] HIGH 위험 0
-- [x] commit, push, 실배포 확인
+최신 작업과 다음 작업은 문서 맨 끝의 가장 최근 날짜 기록을 기준으로 한다. (2026-07-26 콘텐츠 감사 체크리스트는 완료되어 §14 기록으로만 남긴다.)
 
 ---
 
@@ -2871,3 +2836,10 @@ git status
 - 구현 `0e206e1212eb5cd9a32d02b30d4b477a5dd3357e` 정상 push, local/tracking/actual remote 일치, clean 0/0. [Pages 48011203699](https://github.com/canghun13/packpreptools/actions/runs/48011203699) completed/success SHA 일치.
 - 운영 실제 1440/390 양쪽 도구 6개 및 Reset/default 정상, 최초 옛 HTML 캐시는 정상 새로고침 후 새 버전으로 재검증. 운영 390 기존 5계산/4레이아웃/메뉴 PASS, 측정 오류·콘솔 오류/경고 0. 운영 모바일 screenshot 저장소 외부 저장, HTML2·versioned JS normalized exact, 배지5 동일 순서·원문. 임시 viewport/tab/loopback 정리.
 - 이 closing은 문서만 변경. 최종 문서 SHA와 Pages 및 세 ref/clean 상태는 최종 보고에서 실측. 기능 구현 기준 위 SHA.
+
+## 2026-12-22 — Claude 인수, 내부 문서 비공개 처리
+
+- 작업 주체가 Codex에서 Claude(claude.ai 채팅)로 바뀌었다. 시작 main `a21d276`, clean. `npm test` 전부 PASS, 생성기 재실행 결과가 커밋된 HTML과 동일함을 확인.
+- 인수 감사 결과: 기술 결함(링크·canonical·sitemap·모바일 390/1440·기본값 계산)은 0. 문제는 (1) handover.md·research·scripts·package.json이 실제 도메인에서 열림(예: /handover.md, robots 전체 허용), (2) 도구 34~38쪽에 템플릿 문구 반복("Validate the … manifest", "Next action: After:", "… estimate only: verify the …", "surface named here"), (3) Reference 12쪽 공통 문단 문법 오류, Guide 15쪽 동일 H2 골격, 비용 절감 Guide 2개 의도 중복.
+- 이번 변경: `_config.yml` 추가(Jekyll exclude), `scripts/qa.js`에 exclude 검사 추가, §2·§3·§13 요약을 실제 상태로 갱신. HTML·CSS·JS·sitemap 변경 없음.
+- 다음: 템플릿 문구 전체 정리 → Reference/Guide 정리 → AdSense 심사 대비(Privacy 광고 쿠키 고지, About/Contact 보강).
