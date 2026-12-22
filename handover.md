@@ -2893,3 +2893,4 @@ git status
 - 검증: `npm test` 전부 PASS(계산 44개·194,800여 검사, 신규 도구 정수 오라클 포함), QA 92 HTML/91 sitemap. 로컬 390/1440 전 92쪽 이상 0. 신규 2쪽 계산·재계산·소수 입력 오류·Reset 정상, 결과 패널 390px 줄바꿈 정상. `assets/calculators.js` 캐시 키는 신규 2쪽만 `20261222-pack-quantity`(기존 페이지는 기존 키 유지).
 - **사용자 조치 권장:** GSC URL 검사 → 색인 생성 요청을 하루 한도 안에서 순서대로 진행. 우선순위는 carton-count, carton-cube, master-carton-dimensions, case-pack, master-carton-weight, case-order-quantity, inner-pack-breakdown, reference/internal-vs-external-box-dimensions, guides/how-much-packaging-clearance, cases-per-pallet. sitemap도 다시 제출한다.
 - 다음: 위 페이지의 GSC 색인 상태 변화 확인(재크롤 날짜가 12/22 이후인지), Bing에서 carton-count 노출 236회·클릭 0(순위 5.7)의 title/description 개선 여부 검토, Guide 13·Reference 9쪽 실측 예시 보강.
+- 후속: case-order-quantity 입력 라벨에서 "(0 if none)"을 빼고 입력 설명에만 남겼다. 입력칸 아래 안내 문구에 괄호가 겹쳐 나오던 문제 수정. 실제 사이트에서 기본값 계산(371 cases = 8,904 units) 확인.
