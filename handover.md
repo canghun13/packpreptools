@@ -55,6 +55,7 @@
 - 홈페이지 footer 뒤 디렉토리 배지 5개(KittyLaunch, sellwithboost, twelve.tools, findly.tools, BoostDomainRating)는 사용자 관리 영역. 수정·삭제·재배치 금지. 생성기가 기존 블록을 그대로 재사용하고 다르면 중단한다
 - 도메인, 브랜드, GA4 ID, 연락 이메일 변경 금지. 프레임워크·유료 서비스 도입 금지(§1)
 - 계산 결과는 계획용 추정치. 운송사 요금·인증·합격 판정을 주지 않는다
+- 보고에서 GSC 색인 요청(URL 검사)·sitemap 재제출을 권장하지 않는다(사용자 지시, 2026-12-22)
 
 ## 3. 사이트 목적
 
@@ -2891,6 +2892,6 @@ git status
 - **보강:** Master Carton Terms에 Inner pack, Pack configuration, Full-case quantity 행을 추가하고 신규 도구 링크를 넣었다(검토일 12/22). Box Style Glossary에 Score line을 추가했다. carton-count·case-pack의 관련 도구 링크에 신규 2개를 추가했다.
 - **lastmod:** sitemap에 Git 기준 실제 변경일을 넣었다. 오늘 바뀐 73쪽은 2026-12-22, 나머지는 실제 마지막 커밋일이다.
 - 검증: `npm test` 전부 PASS(계산 44개·194,800여 검사, 신규 도구 정수 오라클 포함), QA 92 HTML/91 sitemap. 로컬 390/1440 전 92쪽 이상 0. 신규 2쪽 계산·재계산·소수 입력 오류·Reset 정상, 결과 패널 390px 줄바꿈 정상. `assets/calculators.js` 캐시 키는 신규 2쪽만 `20261222-pack-quantity`(기존 페이지는 기존 키 유지).
-- **사용자 조치 권장:** GSC URL 검사 → 색인 생성 요청을 하루 한도 안에서 순서대로 진행. 우선순위는 carton-count, carton-cube, master-carton-dimensions, case-pack, master-carton-weight, case-order-quantity, inner-pack-breakdown, reference/internal-vs-external-box-dimensions, guides/how-much-packaging-clearance, cases-per-pallet. sitemap도 다시 제출한다.
-- 다음: 위 페이지의 GSC 색인 상태 변화 확인(재크롤 날짜가 12/22 이후인지), Bing에서 carton-count 노출 236회·클릭 0(순위 5.7)의 title/description 개선 여부 검토, Guide 13·Reference 9쪽 실측 예시 보강.
+- 사용자 지시(2026-12-22): GSC 색인 요청·sitemap 재제출 권장은 보고에 넣지 않는다. 색인 문제는 콘텐츠 품질 개선과 sitemap lastmod로만 대응한다.
+- 다음: 사용자가 주는 다음 GSC 자료에서 재크롤 날짜가 12/22 이후로 바뀌었는지 확인, Bing에서 carton-count 노출 236회·클릭 0(순위 5.7)의 title/description 개선 여부 검토, Guide 13·Reference 9쪽 실측 예시 보강.
 - 후속: case-order-quantity 입력 라벨에서 "(0 if none)"을 빼고 입력 설명에만 남겼다. 입력칸 아래 안내 문구에 괄호가 겹쳐 나오던 문제 수정. 실제 사이트에서 기본값 계산(371 cases = 8,904 units) 확인.
