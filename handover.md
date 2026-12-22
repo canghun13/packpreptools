@@ -2862,3 +2862,11 @@ git status
 - 비용 Guide 2개는 URL 유지, 도입 문단으로 역할 분리 + 상호 링크: How to Reduce = 팩 방식 1개의 주문당 원가 분해 / Checklist = 전체 SKU·자재 정기 점검.
 - 결과: 위 채움 문구 0쪽. 단어 수 경고(QA 경고일 뿐 실패 아님)가 Guide 13쪽(386–544단어), Reference 9쪽(369–417단어)에 생겼다. 채움 대신 실제 내용(실측 예시, 수치 표)을 더해 보강하는 것이 다음 콘텐츠 작업 후보다.
 - `npm test` 전부 PASS, 로컬 390/1440 전 90쪽 이상 0.
+
+## 2026-12-22 — AdSense 심사 대비: Privacy·About·Contact
+
+- Privacy: Advertising 섹션 추가(Google 등 제3자 쿠키로 이전 방문 기반 광고, Google Ads Settings·aboutads.info 거부 링크, Google partner-sites 정책 링크, EEA·UK·스위스 동의 요청), Cookies에 광고 포함, Children 항목 추가, 시행일 2026-12-22. AdSense 프로그램 정책의 개인정보처리방침 필수 고지를 충족하도록 작성.
+- About: 제공 범위(계산기·기록 도구·Guide·Reference), 계산 검증 방식(공식·예시·가정 공개, 독립 계산 사례로 테스트, 변하는 값은 사용자 입력), 하지 않는 일, 독립 운영·제휴 없음, 정정 절차, 광고가 결과에 영향 없음.
+- Contact: 처리 절차(공식·테스트 사례로 확인 후 수정, 검토일 갱신)와 제안 환영 문구 추가.
+- 생성기 `basicPage`가 페이지별 `reviewed`를 사용하도록 변경(세 페이지 2026-12-22).
+- 아직 하지 않은 것(승인 후 사용자/다음 세션): AdSense 코드 삽입과 `ads.txt`는 실제 게시자 ID(pub-…)를 받은 뒤 추가. EEA·UK 트래픽용 동의 메시지는 AdSense 화면의 "개인정보 보호 및 메시지"에서 Google 인증 CMP를 켜는 방식이 가장 간단하다.

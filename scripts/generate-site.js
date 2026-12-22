@@ -1557,32 +1557,41 @@ const basicPages = [
     title: "About Pack Prep Tools",
     description: "Learn how Pack Prep Tools helps online sellers plan package dimensions, materials, and packing cost.",
     eyebrow: "About the service",
-    body: `<p>Pack Prep Tools is a focused set of practical calculators and reference notes for people who pack finished products for shipment. It is built for online sellers, small brands, marketplace shops, and compact fulfillment teams.</p>
-      <h2>What the site covers</h2><p>The tools address carton and mailer size, dimensional weight, length plus girth, empty space, cushioning, tape, material cost, and packing labor. They do not buy labels, quote live rates, store orders, or promise regulatory compliance.</p>
-      <h2>How to use the estimates</h2><p>Start with accurate package measurements, use the calculator to create a planning estimate, then verify the result with your actual materials and current carrier or supplier rules. Packaging is physical work: a production pack trial is the final fit check.</p>
-      <h2>Independent by design</h2><p>The site uses no account system and does not send calculator input values to analytics. It is intentionally lightweight, readable, and usable at a packing station.</p>`
+    reviewed: "December 22, 2026",
+    body: `<p>Pack Prep Tools is a free set of calculators and reference pages for people who pack finished products for shipment: online sellers, small brands, marketplace shops, and small fulfillment teams. Every tool runs in the browser, needs no account, and shows the formula it uses.</p>
+      <h2>What you will find here</h2><ul><li><a href="/tools.html">Calculators</a> for box and mailer size, dimensional weight, length plus girth, void fill, cushioning, tape, labels, packaging cost, packing time, master cartons, and pallets.</li><li>Record tools for pack instructions, packaging trials, damage review, hot-melt adhesive use, and flexible film test data.</li><li><a href="/guides.html">Guides</a> that walk through a packing task step by step, and <a href="/reference.html">reference pages</a> that define the terms the calculators use.</li></ul>
+      <h2>How the calculators are built and checked</h2><p>Each calculator page states its formula, a worked example, the assumptions behind it, and the cases it does not cover. The calculation code is tested with a separate set of independently computed cases, including boundary values such as a master carton that exactly reaches its weight limit or a pallet load that exactly meets a height limit. When a result depends on a rule that changes, such as a carrier's dimensional-weight divisor, the calculator asks you to enter the current value instead of assuming one.</p>
+      <h2>How to use the estimates</h2><p>Start with accurate measurements of the real product and package, use the calculator for a planning estimate, then confirm it with your actual materials and the current carrier or supplier rules. Packaging is physical work, so a test pack is always the final check.</p>
+      <h2>What the site does not do</h2><p>Pack Prep Tools does not quote live shipping rates, buy labels, store orders, certify packaging, or give legal or regulatory advice. It is run independently and is not affiliated with any carrier, marketplace, or packaging supplier.</p>
+      <h2>Corrections and contact</h2><p>Each page shows the date it was last reviewed. If you find an error, an unclear assumption, or a broken page, please <a href="/contact.html">contact us</a>; confirmed problems are fixed and the review date is updated.</p>
+      <h2>Privacy and funding</h2><p>Calculator inputs stay in your browser and are not sent to analytics. The site may display advertising to cover running costs; ads never change a calculator result. See the <a href="/privacy.html">privacy policy</a> for details.</p>`
   },
   {
     file: "contact.html",
     title: "Contact Pack Prep Tools",
     description: "Contact Pack Prep Tools with corrections, calculator feedback, or accessibility issues.",
     eyebrow: "Contact",
-    body: `<p>Found a calculation issue, unclear assumption, broken link, or accessibility problem? Send a concise description to <a href="mailto:canghun13@naver.com">canghun13@naver.com</a>.</p>
+    reviewed: "December 22, 2026",
+    body: `<p>Found a calculation issue, unclear assumption, broken link, or accessibility problem? Send a short description to <a href="mailto:canghun13@naver.com">canghun13@naver.com</a>. Suggestions for a calculator or guide that would help your packing work are also welcome.</p>
       <h2>Helpful details to include</h2><ul><li>The page address and calculator name.</li><li>The unit system and example values you used.</li><li>The result you expected and why.</li><li>Your browser and device if the issue is visual.</li></ul>
+      <h2>What happens next</h2><p>Reports are checked against the calculator's formula and test cases. If a result or explanation is wrong, the page is corrected and its review date is updated.</p>
       <h2>Before sending sensitive information</h2><p>Do not email customer names, addresses, order records, account credentials, payment details, or carrier contracts. Pack Prep Tools does not need them to investigate a calculator or content issue.</p>
       <h2>Scope</h2><p>We cannot provide live shipping quotes, legal advice, compliance certification, or carrier account support.</p>`
   },
   {
     file: "privacy.html",
     title: "Privacy Policy",
-    description: "Read the Pack Prep Tools privacy policy for analytics, calculator inputs, and contact email.",
+    description: "Read the Pack Prep Tools privacy policy for analytics, advertising cookies, calculator inputs, and contact email.",
     eyebrow: "Privacy",
-    body: `<p><strong>Effective date:</strong> July 26, 2026</p>
-      <h2>Calculator inputs</h2><p>Calculations run in your browser. Pack Prep Tools does not intentionally transmit the dimensions, costs, quantities, or other values you enter into calculators to Google Analytics or a site database.</p>
+    reviewed: "December 22, 2026",
+    body: `<p><strong>Effective date:</strong> December 22, 2026</p>
+      <h2>Calculator inputs</h2><p>Calculations run in your browser. Pack Prep Tools does not intentionally transmit the dimensions, costs, quantities, or other values you enter into calculators to Google Analytics, advertising services, or a site database.</p>
       <h2>Analytics</h2><p>This site uses Google Analytics 4 to understand general page usage and improve the site. Google may process device, browser, approximate location, referral, and interaction information according to its own policies and your consent or browser settings.</p>
+      <h2>Advertising</h2><p>This site may display ads provided by Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to you based on your visits to this site and other sites on the internet.</p><p>You can opt out of personalized advertising in <a href="https://adssettings.google.com/" rel="noopener">Google Ads Settings</a>. You can also opt out of some third-party vendors' use of cookies for personalized advertising at <a href="https://www.aboutads.info/choices/" rel="noopener">aboutads.info</a>. To learn more, see <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses information from sites that use its services</a>. Where the law requires it, for example in the European Economic Area, the United Kingdom, and Switzerland, you will be asked for consent before personalized ads are shown.</p>
       <h2>Contact email</h2><p>If you email us, your message and address are used to respond and maintain necessary correspondence. Do not send customer or payment information.</p>
-      <h2>Cookies and controls</h2><p>Analytics may use cookies or similar storage. You can use browser controls, blocking tools, or applicable consent settings to limit them.</p>
-      <h2>Changes and questions</h2><p>This policy may change when site practices change. Questions can be sent to <a href="mailto:canghun13@naver.com">canghun13@naver.com</a>.</p>`
+      <h2>Cookies and controls</h2><p>Analytics and advertising may use cookies or similar storage. You can use browser settings, blocking tools, the ad settings above, or any consent message shown on the site to limit them.</p>
+      <h2>Children</h2><p>This site is intended for people doing packaging and shipping work and is not directed to children under 13.</p>
+      <h2>Changes and questions</h2><p>This policy may change when site practices change; the effective date above will be updated. Questions can be sent to <a href="mailto:canghun13@naver.com">canghun13@naver.com</a>.</p>`
   }
 ];
 
@@ -2188,7 +2197,7 @@ function basicPage(page) {
   const schema = websiteSchema(page.file, page.title, page.description);
   return `${head({ file: page.file, title: page.title, description: page.description, schema })}${header(page.title.startsWith("About") ? "About" : "")}
 <main id="main"><header class="page-banner"><div class="page-shell">${breadcrumbs([{ label: page.title }])}<p class="dispatch-meta"><span>${page.eyebrow}</span><span>Pack Prep Tools</span></p><h1>${page.title}</h1><p class="lede">${page.description}</p></div></header>
-<section class="article-zone"><div class="page-shell article-shell"><article class="article-body">${page.body}<p class="meta-line">Last reviewed: ${REVIEWED}</p></article></div></section></main>${footer()}`;
+<section class="article-zone"><div class="page-shell article-shell"><article class="article-body">${page.body}<p class="meta-line">Last reviewed: ${page.reviewed || REVIEWED}</p></article></div></section></main>${footer()}`;
 }
 
 function notFound() {
