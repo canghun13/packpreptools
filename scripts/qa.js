@@ -202,6 +202,10 @@ for (const file of htmlFiles) {
   }
 
   if (name.startsWith("tools/")) {
+    const boilerplate = [/Validate the .{1,80} manifest/i, /Next action:<\/strong>\s*After:/i, /(Calculator|Tool|Checker) estimate only:/i, /surface named here/i, /record, or container label named here/i];
+    for (const pattern of boilerplate) if (pattern.test(html)) fail(`${name}: retired template phrase ${pattern} found.`);
+  }
+  if (name.startsWith("tools/")) {
     const isCalculator = /data-calculator="[^"]+"/.test(html);
     const isWorkflowTool = /data-workflow-tool="[^"]+"/.test(html);
     const isFilmTest = /data-film-test="[^"]+"/.test(html);

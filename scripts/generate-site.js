@@ -1872,7 +1872,7 @@ function suffix(type) {
 function fieldAdvice(tool, field) {
   const [id, label, , type] = field;
   const guidance = {
-    length: `Measure ${label.toLowerCase()} on the finished item or container surface named here; keep it in the selected unit and include normal production variation.`,
+    length: `Enter ${label.toLowerCase()} in the selected unit. Use a measured value where you can, and keep every length field in the same unit.`,
     count: `Count ${label.toLowerCase()} in the exact operating unit shown on the dispatch or inventory record; do not mix eaches, packs, cases, or layers.`,
     ratio: `Set ${label.toLowerCase()} from a documented trial or approved method and retain the value with the calculation record.`,
     percent: `Base ${label.toLowerCase()} on measured comparable work, state what the percentage covers, and review it when the process changes.`,
@@ -1885,7 +1885,7 @@ function fieldAdvice(tool, field) {
     "generic-unit": `Measure ${label.toLowerCase()} with the same unit and package state as its recorded or observed counterpart.`,
     density: `Use the current adhesive product density in grams per milliliter for ${label.toLowerCase()}; do not substitute water density.`,
     "mass-g": `Measure ${label.toLowerCase()} in grams on a suitable scale and preserve the sample boundary.`,
-    "mass-kg": `Enter ${label.toLowerCase()} in kilograms from the equipment limit, level record, or container label named here.`,
+    "mass-kg": `Enter ${label.toLowerCase()} in kilograms from the equipment limit, level record, or container label.`,
     "mass-rate": `Enter ${label.toLowerCase()} in kilograms per hour from a current product/equipment source or representative observation.`,
     "flow-rate": `Use the controlled ${label.toLowerCase()} in grams per minute per active nozzle for this exact setup.`,
     "currency-hour": `Use the documented loaded or direct ${label.toLowerCase()} consistently; the calculator does not decide which accounting basis applies.`,
@@ -1930,14 +1930,12 @@ function calculatorPage(tool) {
   const content = toolContent[tool.slug];
   if (!content) throw new Error(`Missing content profile for ${tool.slug}`);
   const inputRows = tool.fields.map((field) => `<tr><th>${field[1]}</th><td>${content.fieldAdvice?.[field[0]] || fieldAdvice(tool, field)}</td></tr>`).join("");
-  const calculationSteps = content.methodSteps || [
-    `<strong>Validate the ${tool.title} manifest:</strong> confirm that ${tool.fields.slice(0, 3).map((field) => field[1].toLowerCase()).join(", ")} describe the same ${tool.title} pack, batch, or planning period.`,
-    `<strong>Calculate ${toolOperations[tool.slug].output.toLowerCase()}:</strong> apply <span class="inline-formula">${tool.formula}</span> without rounding intermediate values for ${tool.title}.`,
-    `<strong>Review the ${toolOperations[tool.slug].output.toLowerCase()} breakdown:</strong> use the primary result for the stated decision and the secondary values to identify the input or constraint driving this ${tool.title} result.`
-  ];
-  const calculationFlow = `<ol class="procedure-list">${calculationSteps.map((step) => `<li>${step}</li>`).join("")}</ol>`;
+  const calculationSteps = content.methodSteps || [];
+  const calculationFlow = calculationSteps.length
+    ? `<ol class="procedure-list">${calculationSteps.map((step) => `<li>${step}</li>`).join("")}</ol>`
+    : "<p>The calculator keeps full precision and rounds only the displayed result.</p>";
   const workflowLinks = content.workflow.map((item) => `<li>${item}</li>`).join("");
-  const nextAction = content.nextAction || (stripAfterPrefixTools.has(tool.slug) ? content.workflow[1].replace(/^After:\s*/, "") : content.workflow[1]);
+  const nextAction = content.nextAction || (stripAfterPrefixTools.has(tool.slug) ? content.workflow[1].replace(/^After:\s*/, "") : "");
   const calculatorAssetVersion = tool.slug === "master-carton-weight" ? "20261029-weight-ceiling-2"
     : tool.slug === "pallet-height" ? "20261110-height-ceiling"
     : tool.slug === "carton-count" ? "20261023-carton-count"
@@ -1963,11 +1961,11 @@ function calculatorPage(tool) {
     <h2 id="solves">What this calculator solves</h2><p>${content.solves}</p>
     <h2 id="inputs">How to choose the inputs</h2><p>${content.inputs}</p><table class="content-table calculator-input-table"><thead><tr><th>Input</th><th>How to prepare it</th></tr></thead><tbody>${inputRows}</tbody></table>
     <h2 id="method">How the calculation works</h2><div class="formula">${tool.formula}</div>${calculationFlow}
-    <h2 id="example">Worked example</h2><div class="example-block"><p>${tool.example}</p><p><strong>Next action:</strong> ${nextAction}</p></div>
+    <h2 id="example">Worked example</h2><div class="example-block"><p>${tool.example}</p>${nextAction ? `<p><strong>Next action:</strong> ${nextAction}</p>` : ""}</div>
     <h2 id="interpretation">How to interpret the result</h2><p>${content.decision}</p>
     <h2 id="mistakes">Common mistakes</h2><ul class="check-list">${content.mistakes.map((mistake) => `<li>${mistake}</li>`).join("")}</ul>
     <h2 id="limits">Assumptions and limitations</h2><p>${content.limits}</p>
-    <div class="caution">${content.caution || `<strong>${tool.title} estimate only:</strong> verify the ${tool.title} ${toolOperations[tool.slug].output.toLowerCase()} with the physical pack or operating record and the current requirements governing this decision.`}</div>
+    <div class="caution">${content.caution || "<strong>Planning estimate only:</strong> confirm the result with a real test pack before you buy, price, or ship."}</div>
     <h2 id="workflow">Related workflow</h2><ol class="procedure-list">${workflowLinks}</ol><ul class="related-register">${related}<li><a href="${tool.doc}">Related guide or reference</a></li>${qualityTools.some(({ slug }) => slug === tool.slug) ? '<li><a href="/quality.html">Quality &amp; damage control cluster</a></li>' : ""}<li><a href="/tools.html">All calculators</a></li></ul>
     <p class="meta-line">Last reviewed: ${tool.reviewed || REVIEWED}</p>
   </article></div></section>

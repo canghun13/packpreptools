@@ -2843,3 +2843,13 @@ git status
 - 인수 감사 결과: 기술 결함(링크·canonical·sitemap·모바일 390/1440·기본값 계산)은 0. 문제는 (1) handover.md·research·scripts·package.json이 실제 도메인에서 열림(예: /handover.md, robots 전체 허용), (2) 도구 34~38쪽에 템플릿 문구 반복("Validate the … manifest", "Next action: After:", "… estimate only: verify the …", "surface named here"), (3) Reference 12쪽 공통 문단 문법 오류, Guide 15쪽 동일 H2 골격, 비용 절감 Guide 2개 의도 중복.
 - 이번 변경: `_config.yml` 추가(Jekyll exclude), `scripts/qa.js`에 exclude 검사 추가, §2·§3·§13 요약을 실제 상태로 갱신. HTML·CSS·JS·sitemap 변경 없음.
 - 다음: 템플릿 문구 전체 정리 → Reference/Guide 정리 → AdSense 심사 대비(Privacy 광고 쿠키 고지, About/Contact 보강).
+
+## 2026-12-22 — 도구 페이지 템플릿 문구 전체 정리
+
+- 생성기 기본 경로(`calculatorPage`)의 템플릿 문구를 고쳤다. 개별 `methodSteps`·`nextAction`·`caution`·`fieldAdvice`가 있는 페이지는 그대로다.
+  - "Validate the … manifest / Calculate … / Review the … breakdown" 3단계 목록 → 공식 아래 한 문장(전체 정밀도 유지, 표시값만 반올림)
+  - "Next action: After: …" → 개별 nextAction이 없으면 생략(같은 문장이 Related workflow에 이미 있음)
+  - "<Tool> estimate only: verify the <Tool> …" → "Planning estimate only: confirm the result with a real test pack before you buy, price, or ship."
+  - 길이 입력 설명 "…surface named here…" → "Enter … in the selected unit. Use a measured value where you can, and keep every length field in the same unit."
+- `scripts/qa.js`: 6쪽에만 있던 금지 규칙을 모든 tools/ 페이지로 확대.
+- 결과: 해당 문구 0쪽(이전 34~38쪽). 변경 HTML 36개, 계산·JS·CSS·URL·sitemap 불변. `npm test` 전부 PASS, 로컬 390/1440 전 90쪽 렌더·기본값 계산 이상 0.
