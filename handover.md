@@ -2870,3 +2870,9 @@ git status
 - Contact: 처리 절차(공식·테스트 사례로 확인 후 수정, 검토일 갱신)와 제안 환영 문구 추가.
 - 생성기 `basicPage`가 페이지별 `reviewed`를 사용하도록 변경(세 페이지 2026-12-22).
 - 아직 하지 않은 것(승인 후 사용자/다음 세션): AdSense 코드 삽입과 `ads.txt`는 실제 게시자 ID(pub-…)를 받은 뒤 추가. EEA·UK 트래픽용 동의 메시지는 AdSense 화면의 "개인정보 보호 및 메시지"에서 Google 인증 CMP를 켜는 방식이 가장 간단하다.
+
+## 2026-12-22 — 배포 확인과 다음 작업
+
+- 오늘 커밋 4개(`9f7edf2` 내부 문서 비공개, `9b00aa5` 도구 템플릿 문구, `0b180ed` Guide·Reference 채움 문단, `5077cb6` Privacy·About·Contact) 모두 GitHub Pages 배포 성공.
+- 실제 사이트 확인: /handover.md, /research/*.md → 404. box-size 공식 아래 새 문장, Validate·Next action 문구 없음. void-fill Guide에 Evidence 섹션 없음, Test first 문구. Privacy 시행일 2026-12-22와 Advertising 섹션. 홈페이지 배지 5개 순서 그대로.
+- 다음 후보(우선순위 순): (1) 단어 수 경고가 뜬 Guide 13쪽·Reference 9쪽에 실제 예시·수치 표 보강, (2) 단위가 cm여도 입력칸 옆 표시가 "in / cm"로 고정된 문제, (3) 홈페이지 CSS 캐시 키(20260802-quality)가 다른 페이지와 다른 점 정리, (4) AdSense 승인 후 광고 코드와 ads.txt 추가.
