@@ -37,7 +37,9 @@
     "adhesive-bead-volume": {"beads":{"max":100000}},
     "adhesive-batch-requirement": {"packs":{"max":100000000}},
     "intermittent-bead-savings": {"packs":{"max":100000000}},
-    "adhesive-output-calibration": {"nozzles":{"max":100000}}
+    "adhesive-output-calibration": {"nozzles":{"max":100000}},
+    "inner-pack-breakdown": {"units":{"max":100000000},"unitsPerInner":{"max":100000},"innersPerMaster":{"max":10000}},
+    "case-order-quantity": {"requested":{"max":100000000},"perCase":{"max":1000000},"minimum":{"max":100000000,"allowZero":true},"secondPack":{"max":1000000,"allowZero":true}}
   };
 
   function positive(value, label, options) {
@@ -794,6 +796,69 @@
     };
   }
 
+
+  function count(value) {
+    return Number(value).toLocaleString("en-US");
+  }
+
+  function noun(value, singular, plural) {
+    return `${count(value)} ${value === 1 ? singular : plural || singular + "s"}`;
+  }
+
+  function innerPackBreakdown(input) {
+    const units = whole(input.units, "Units to pack", { max: 100000000 });
+    const perInner = whole(input.unitsPerInner, "Units per inner pack", { max: 100000 });
+    const innersPerMaster = whole(input.innersPerMaster, "Inner packs per master carton", { max: 10000 });
+    const perMaster = perInner * innersPerMaster;
+    const masters = Math.floor(units / perMaster);
+    const remainder = units - masters * perMaster;
+    const inners = Math.floor(remainder / perInner);
+    const eaches = remainder - inners * perInner;
+    return {
+      primary: `${noun(masters, "master carton")} + ${noun(inners, "inner pack")} + ${noun(eaches, "each", "eaches")}`,
+      values: {
+        "Units per master carton": `${count(perMaster)} (${count(innersPerMaster)} × ${count(perInner)})`,
+        "Full master cartons": `${count(masters)} (${count(masters * perMaster)} units)`,
+        "Extra full inner packs": `${count(inners)} (${count(inners * perInner)} units)`,
+        "Loose eaches": `${count(eaches)}`,
+        "Total full inner packs": `${count(Math.floor(units / perInner))}`,
+        "Decimal master cartons": `${round(units / perMaster, 4)}`,
+        "Units to complete the next master carton": `${count(remainder ? perMaster - remainder : 0)}`
+      }
+    };
+  }
+
+  function gcd(a, b) {
+    while (b) [a, b] = [b, a % b];
+    return a;
+  }
+
+  function caseOrderQuantity(input) {
+    const requested = whole(input.requested, "Requested units", { max: 100000000 });
+    const perCase = whole(input.perCase, "Units per case", { max: 1000000 });
+    const minimum = whole(input.minimum, "Minimum order units", { allowZero: true, max: 100000000 });
+    const secondPack = whole(input.secondPack, "Second case pack", { allowZero: true, max: 1000000 });
+    const downCases = Math.floor(requested / perCase);
+    const upCases = Math.ceil(requested / perCase);
+    const orderCases = Math.max(upCases, Math.ceil(minimum / perCase));
+    const orderUnits = orderCases * perCase;
+    const values = {
+      "Round down": `${noun(downCases, "case")} = ${count(downCases * perCase)} units (${count(requested - downCases * perCase)} short)`,
+      "Round up": `${noun(upCases, "case")} = ${count(upCases * perCase)} units (${count(upCases * perCase - requested)} over)`,
+      "Minimum order in full cases": minimum ? `${noun(Math.ceil(minimum / perCase), "case")} = ${count(Math.ceil(minimum / perCase) * perCase)} units` : "No minimum entered",
+      "Units above the request": `${count(orderUnits - requested)}`
+    };
+    if (secondPack) {
+      const common = perCase / gcd(perCase, secondPack) * secondPack;
+      const commonOrder = Math.max(Math.ceil(requested / common), 1) * common;
+      values["Smallest quantity in full cases of both packs"] = `${count(common)} units = ${count(common / perCase)} × ${count(perCase)} or ${count(common / secondPack)} × ${count(secondPack)}`;
+      values["First common quantity at or above the request"] = `${count(commonOrder)} units`;
+    } else {
+      values["Second case pack"] = "Not entered";
+    }
+    return { primary: `Order ${noun(orderCases, "case")} = ${count(orderUnits)} units`, values };
+  }
+
   return {
     wholeCountFields,
     constants: { IN_TO_CM, LB_TO_KG, CUIN_TO_L },
@@ -840,7 +905,9 @@
       "intermittent-bead-savings": intermittentBeadSavings,
       "adhesive-melt-rate-capacity": adhesiveMeltRateCapacity,
       "adhesive-tank-refill": adhesiveTankRefill,
-      "adhesive-output-calibration": adhesiveOutputCalibration
+      "adhesive-output-calibration": adhesiveOutputCalibration,
+      "inner-pack-breakdown": innerPackBreakdown,
+      "case-order-quantity": caseOrderQuantity
     }
   };
 });

@@ -221,8 +221,8 @@ const tools = [
 ];
 
 const phaseTools = [
-  ["carton-count", "Carton Count Calculator", "Calculate how many cartons are needed from required units and units per carton, including the quantity in a partial final carton.", [["units","Units required","125","count"],["perCarton","Units per carton","24","count"]], "Cartons = round up (units required ÷ units per carton)", "For 125 units at 24 units per carton, plan 6 cartons with 5 units in the final carton.", ["case-pack","master-carton-dimensions","master-carton-weight"], "/guides/master-carton-planning.html"],
-  ["case-pack", "Case Pack Calculator", "Convert case quantities and loose reserve units into a total unit plan.", [["cases","Sealed case quantity","12","count"],["unitsPerCase","Units per case","24","count"],["reserve","Loose reserve units","6","count"]], "Total units = cases × units per case + reserve units", "Twelve cases of 24 plus 6 reserve units produce a 294-unit availability plan.", ["carton-count","master-carton-dimensions"], "/reference/master-carton-terms.html"],
+  ["carton-count", "Carton Count Calculator", "Calculate how many cartons are needed from required units and units per carton, including the quantity in a partial final carton.", [["units","Units required","125","count"],["perCarton","Units per carton","24","count"]], "Cartons = round up (units required ÷ units per carton)", "For 125 units at 24 units per carton, plan 6 cartons with 5 units in the final carton.", ["case-pack","case-order-quantity","inner-pack-breakdown","master-carton-dimensions"], "/guides/master-carton-planning.html"],
+  ["case-pack", "Case Pack Calculator", "Convert case quantities and loose reserve units into a total unit plan.", [["cases","Sealed case quantity","12","count"],["unitsPerCase","Units per case","24","count"],["reserve","Loose reserve units","6","count"]], "Total units = cases × units per case + reserve units", "Twelve cases of 24 plus 6 reserve units produce a 294-unit availability plan.", ["carton-count","inner-pack-breakdown","case-order-quantity","master-carton-dimensions"], "/reference/master-carton-terms.html"],
   ["box-utilization", "Box Utilization Calculator", "Compare total rectangular item volume with internal box volume.", [["boxLength","Box internal length","16","length"],["boxWidth","Box internal width","12","length"],["boxHeight","Box internal height","10","length"],["itemLength","Item length","7","length"],["itemWidth","Item width","5","length"],["itemHeight","Item height","3","length"],["quantity","Item quantity","4","count"]], "Utilization = total item volume ÷ internal box volume × 100", "Four 7 × 5 × 3 in item blocks occupy 420 in³ of a 1,920 in³ box, or 21.9%.", ["multi-item-box-fit","void-fill"], "/guides/how-to-choose-void-fill.html"],
   ["multi-item-box-fit", "Multi-item Box Fit Calculator", "Estimate orthogonal grid capacity across six item orientations.", [["boxLength","Box internal length","16","length"],["boxWidth","Box internal width","12","length"],["boxHeight","Box internal height","10","length"],["itemLength","Item length","7","length"],["itemWidth","Item width","5","length"],["itemHeight","Item height","3","length"],["quantity","Required quantity","8","count"]], "Grid capacity = maximum of floor(box side ÷ rotated item side) products", "A 7 × 5 × 3 in item is checked in six orthogonal orientations inside a 16 × 12 × 10 in box.", ["box-utilization","master-carton-dimensions"], "/guides/master-carton-planning.html"],
   ["packaging-material-budget", "Packaging Material Budget Calculator", "Budget variable packaging materials with waste and contingency allowances.", [["orders","Planned orders","1000","count"],["materialCost","Material cost per order","1.35","currency"],["waste","Waste allowance","5","percent"],["contingency","Contingency reserve","3","percent"]], "Budget = orders × material cost × (1 + waste % + contingency %)", "One thousand orders at $1.35 each with 5% waste and 3% contingency require a $1,458 budget.", ["monthly-packaging-spend","packaging-cost"], "/reference/packaging-cost-components.html"],
@@ -243,9 +243,11 @@ const phaseTools = [
   ["pallet-layer-count", "Pallet Layer Count Calculator", "Calculate required pallet layers within a user-entered maximum.", [["cases","Case quantity","86","count"],["casesPerLayer","Cases per layer","10","count"],["maxLayers","Maximum layers","10","count"]], "Layers = round up (case quantity ÷ cases per layer)", "Eighty-six cases at 10 per layer require nine layers, with six cases on the top layer.", ["cases-per-pallet","pallet-height"], "/guides/pallet-planning-basics.html"],
   ["pallet-height", "Pallet Height Calculator", "Check pallet, load, and top allowance against a user-entered height maximum.", [["palletHeight","Empty pallet height","6","length"],["caseHeight","Case height","10","length"],["layers","Layer count","6","count"],["topAllowance","Top cap allowance","2","length"],["maxHeight","Maximum planned height","72","length"]], "Total height = empty pallet height + case height × layers + top allowance", "A 6 in pallet with six 10 in layers and 2 in top allowance totals 68 in, below a 72 in planning maximum.", ["pallet-layer-count","pallet-utilization"], "/reference/pallet-and-unit-load-terms.html"],
   ["pallet-utilization", "Pallet Utilization Calculator", "Estimate pallet footprint utilization from case footprint and cases per layer.", [["palletLength","Pallet length","48","length"],["palletWidth","Pallet width","40","length"],["caseLength","Case length","16","length"],["caseWidth","Case width","12","length"],["casesPerLayer","Cases per layer","10","count"]], "Footprint utilization = case footprint × cases per layer ÷ pallet footprint × 100; simple-grid reference = the better of straight and 90° rotated single-orientation grids", "Ten 16 × 12 in case footprints use 100% of a 48 × 40 in pallet footprint by area, but exceed the nine-case single-orientation grid reference. That result requires a verified mixed-orientation or engineered layer pattern.", ["cases-per-pallet","pallet-height"], "/reference/pallet-and-unit-load-terms.html"]
+  ,["inner-pack-breakdown", "Inner Pack and Master Carton Calculator", "Break a unit quantity into full master cartons, extra inner packs, and loose eaches from a two-level case pack.", [["units","Units to pack","1457","count"],["unitsPerInner","Units per inner pack","6","count"],["innersPerMaster","Inner packs per master carton","4","count"]], "Units per master = units per inner × inners per master; masters = whole part of units ÷ units per master; the remainder splits into whole inner packs and loose eaches", "1,457 units packed 6 per inner and 4 inners per master (24 units per master) make 60 master cartons (1,440 units), 2 extra inner packs (12 units), and 5 loose eaches.", ["case-order-quantity","carton-count","case-pack"], "/reference/master-carton-terms.html"]
+  ,["case-order-quantity", "Full Case Order Quantity Calculator", "Round a requested unit quantity to full cases, apply a minimum order, and find a quantity that fits two different case packs.", [["requested","Requested units","8900","count"],["perCase","Units per case","24","count"],["minimum","Minimum order units (0 if none)","0","count"],["secondPack","Second case pack (0 if none)","0","count"]], "Round down = whole part of requested ÷ case pack × case pack; round up = next whole case × case pack; order = the larger of round up and the minimum rounded up to full cases", "8,900 units in cases of 24 round down to 370 cases (8,880 units, 20 short) or up to 371 cases (8,904 units, 4 over). Cases of 225 and 160 both divide evenly into 7,200 units.", ["inner-pack-breakdown","carton-count","case-pack"], "/reference/master-carton-terms.html"]
 ].map(([slug,title,description,fields,formula,example,related,doc]) => ({
   slug, title, short: description, description, unit: fields.some((field) => field[3] === "length"), currency: fields.some((field) => field[3] === "currency"),
-  reviewed: ["label-cost", "bundle-packing-cost"].includes(slug) ? "September 25, 2026" : undefined,
+  reviewed: ["label-cost", "bundle-packing-cost"].includes(slug) ? "September 25, 2026" : ["inner-pack-breakdown", "case-order-quantity"].includes(slug) ? "December 22, 2026" : undefined,
   fields, formula, example,
   interpretation: "Use the result as an operating plan, compare it with the relevant capacity or budget, and record the assumptions used for the batch.",
   assumptions: slug === "multi-item-box-fit"
@@ -623,6 +625,45 @@ const toolContent = {
     "The result assumes the entered case count and reserve are accurate and saleable. It does not verify physical carton contents, expiration, lot restrictions, allocation rules, or unit fit.",
     ["Before: identify case-pack version and count usable loose stock.", "After: compare total units with demand and use Carton Count for the outbound plan."]
   ),
+  "inner-pack-breakdown": profile(
+    "Use this calculator when a product ships in a two-level pack: eaches go into inner packs, and inner packs go into a master carton. It turns any unit quantity into the pick or pack instruction people actually use, such as 60 masters, 2 inners, and 5 eaches, and shows the same quantity as a decimal number of master cartons for reports. Carton Count handles a single carton level; this tool keeps the inner pack visible so a partial master carton is not broken into loose units by mistake.",
+    "Take both pack counts from the item record or the carton label, not from a sample count. Units per inner pack is the number of sellable eaches in one inner; inner packs per master carton is how many inners the master holds. If a product has no inner pack, use Carton Count instead. If a supplier quotes pieces per master and pieces per inner, divide the master count by the inner count to get inners per master, and check that it divides evenly.",
+    "Read the result from the top level down: full master cartons first, then extra inner packs, then loose eaches. A receiver or picker can use the three lines directly. The decimal master figure is useful for comparing quantities or reporting fractional cases, but it is not a pickable quantity. Units to complete the next master carton tells you how far a remainder is from one more full master, which helps when deciding whether to round an order up.",
+    ["Entering units per master in the inner-pack field, which multiplies the count twice.", "Breaking open inner packs to fill an order that could ship as whole inners.", "Using a decimal master count as a pick quantity.", "Mixing two pack configurations of the same SKU in one calculation."],
+    "The calculation assumes every inner pack and master carton holds the stated count. It does not check physical fit, carton weight, mixed-SKU assortments, or whether your customer accepts partial master cartons.",
+    ["Before: confirm the pack configuration, for example 4 × 6 = 24 units per master.", "After: stage the masters, inners, and eaches, then use Master Carton Weight for the full cartons."],
+    { fieldAdvice: {
+      units: "Enter the whole number of sellable eaches to pack, ship, or receive, from 1 to 100,000,000.",
+      unitsPerInner: "Enter the eaches in one inner pack from the item record or carton marking. Do not enter the master carton count here.",
+      innersPerMaster: "Enter how many inner packs fill one master carton. If you only know pieces per master, divide it by pieces per inner."
+    }, methodSteps: [
+      "<strong>Find the master quantity:</strong> units per inner × inner packs per master. With 6 per inner and 4 inners, one master holds 24 units.",
+      "<strong>Fill master cartons:</strong> 1,457 ÷ 24 = 60 full masters (1,440 units), leaving 17 units.",
+      "<strong>Split the remainder:</strong> 17 ÷ 6 = 2 full inner packs (12 units), leaving 5 loose eaches. Check: 1,440 + 12 + 5 = 1,457."
+    ], nextAction: "Stage 60 master cartons, 2 inner packs, and 5 eaches for the example. If the order allows rounding, 7 more units would complete a 61st master carton.",
+    caution: "<strong>Count plan only:</strong> confirm the pack configuration on the physical carton before receiving or shipping against it."
+    }
+  ),
+  "case-order-quantity": profile(
+    "Use this calculator when you must order, produce, or ship in whole cases but the quantity you need is not a case multiple. It shows the nearest full-case quantity below and above the request, applies a supplier minimum order, and, when two suppliers or two pack sizes are involved, finds the smallest quantity that fills whole cases of both. Carton Count tells you how many cartons a quantity fills with a partial last carton; this tool tells you what quantity to order so there is no partial case.",
+    "Enter the quantity you actually need, the units per case from the supplier or item record, and the minimum order in units if the supplier sets one. If the minimum is stated in cases, multiply it by the case pack first. Use the second case pack only when you need one quantity that suits two different packs, such as two suppliers or a pack change.",
+    "Choose between the round-down and round-up lines based on what a shortage or an overage costs you. Rounding down keeps stock lean but leaves the request short; rounding up covers the need with a small overage. The order line uses round up unless the minimum order is larger. The common-multiple lines show the smallest quantity that both case packs divide evenly, which is often much larger than the request.",
+    ["Entering the minimum in cases when the field expects units.", "Rounding down a quantity that a customer order requires in full.", "Assuming the common multiple of two packs is always practical to order.", "Using an outdated case pack after a supplier change."],
+    "The result covers count arithmetic only. It does not consider price breaks, storage space, shelf life, cash, or whether a supplier allows mixed or broken cases.",
+    ["Before: confirm the current case pack and any minimum order with the supplier.", "After: place the order in cases, then use Carton Count or the Inner Pack calculator to plan receiving."],
+    { fieldAdvice: {
+      requested: "Enter the units you actually need, from 1 to 100,000,000, before any rounding.",
+      perCase: "Enter the units in one full case from the supplier or item record.",
+      minimum: "Enter the minimum order in units, or 0 if there is none. Convert a minimum stated in cases by multiplying it by the case pack.",
+      secondPack: "Optional: enter a second case pack to find a quantity that fills whole cases of both packs, or 0 to skip."
+    }, methodSteps: [
+      "<strong>Round down:</strong> 8,900 ÷ 24 = 370.83, so 370 full cases = 8,880 units, 20 short of the request.",
+      "<strong>Round up:</strong> 371 full cases = 8,904 units, 4 over the request. With no larger minimum, this is the order.",
+      "<strong>Two case packs:</strong> for packs of 225 and 160, the smallest shared quantity is their least common multiple, 7,200 units (32 × 225 or 45 × 160)."
+    ], nextAction: "Order 371 cases (8,904 units) for the example, or 370 cases if a 20-unit shortfall is acceptable.",
+    caution: "<strong>Count plan only:</strong> confirm the case pack and minimum with the supplier before placing the order."
+    }
+  ),
   "box-utilization": profile(
     "Use Box Utilization to compare simplified product volume with internal carton volume. It is a quick signal for headspace and material-efficiency review, not a fit optimizer. Multi-item Box Fit checks an orthogonal grid; Void Fill estimates the remaining volume with an operational factor.",
     "Use internal box dimensions and the protected dimensions of one item in the same unit, then enter the quantity intended for that box. If items nest or overlap, use a measured effective block rather than bare catalog dimensions and document the method.",
@@ -979,6 +1020,8 @@ Object.assign(toolOperations, {
   "master-carton-dimensions": { category: "Master cartons", output: "Minimum internal size", useWhen: "Laying packed units in rows and layers." },
   "master-carton-weight": { category: "Master cartons", output: "Packed carton weight", useWhen: "Checking a user-set weight ceiling." },
   "carton-cube": { category: "Master cartons", output: "Shipment cube", useWhen: "Planning space across multiple cartons." },
+  "inner-pack-breakdown": { category: "Master cartons", output: "Masters, inners, and eaches", useWhen: "Splitting a quantity across a two-level case pack." },
+  "case-order-quantity": { category: "Master cartons", output: "Full-case order quantity", useWhen: "Rounding a purchase or production quantity to whole cases." },
   "cases-per-pallet": { category: "Pallet planning", output: "Cases per pallet", useWhen: "Estimating a straight-grid unit load." },
   "pallet-layer-count": { category: "Pallet planning", output: "Layers required", useWhen: "Converting case demand into layers." },
   "pallet-height": { category: "Pallet planning", output: "Loaded height", useWhen: "Checking a user-entered height ceiling." },
@@ -1386,16 +1429,16 @@ references.push(
     rows: [["Container", "Box, mailer, envelope, tray, or other primary shipping container."],["Protection", "Wrap, paper, air pillows, pads, dividers, corner protection, and liners."],["Closure", "Tape, adhesive, straps, staples, seals, and dispenser losses."],["Identification", "Shipping labels, product labels, inserts, documents, and printer consumables."],["Labor", "Hands-on setup, assembly, packing, checking, and rework at a chosen loaded hourly rate."],["Waste", "Damaged, misprinted, trimmed, expired, or otherwise unusable material expressed as quantity or allowance."],["Overhead boundary", "Storage, equipment, depreciation, rent, and supervision may be separate or allocated; document the choice."],["Excluded shipping cost", "Postage and carrier charges should remain separate unless the analysis explicitly includes them."]]
   },
   {
-    slug: "box-style-and-closure-glossary", title: "Box Style and Closure Glossary", description: "Understand common corrugated box structures, flaps, seams, and closure terms.", intro: "Names vary by supplier, so confirm drawings, board specification, and usable dimensions before ordering.",
-    rows: [["Regular slotted container", "A common slotted carton whose outer flaps meet near the center when closed."],["Full overlap carton", "Outer flaps overlap substantially, providing a different closure and stacking surface."],["Die-cut mailer", "A folded self-locking style made from a cut blank; details vary by design."],["Manufacturer joint", "The joined seam that forms the carton body, commonly glued, stitched, or taped."],["Major flaps", "The larger top or bottom flaps, normally associated with the carton length."],["Minor flaps", "The smaller flaps that close before the major flaps."],["Center-seam seal", "Tape applied along the meeting line of the major flaps, typically top and bottom."],["H-seal", "Center seams plus the two edge seams on top and bottom, forming an H-shaped pattern."]]
+    slug: "box-style-and-closure-glossary", title: "Box Style and Closure Glossary", reviewed: "December 22, 2026", modified: "2026-12-22", description: "Understand common corrugated box structures, flaps, seams, and closure terms.", intro: "Names vary by supplier, so confirm drawings, board specification, and usable dimensions before ordering.",
+    rows: [["Regular slotted container", "A common slotted carton whose outer flaps meet near the center when closed."],["Full overlap carton", "Outer flaps overlap substantially, providing a different closure and stacking surface."],["Die-cut mailer", "A folded self-locking style made from a cut blank; details vary by design."],["Manufacturer joint", "The joined seam that forms the carton body, commonly glued, stitched, or taped."],["Major flaps", "The larger top or bottom flaps, normally associated with the carton length."],["Minor flaps", "The smaller flaps that close before the major flaps."],["Score line", "The pressed crease where corrugated board is designed to fold, such as the line between a flap and a carton panel. Folding off the score weakens the edge and can misalign the closure."],["Center-seam seal", "Tape applied along the meeting line of the major flaps, typically top and bottom."],["H-seal", "Center seams plus the two edge seams on top and bottom, forming an H-shaped pattern."]]
   },
   {
     slug: "void-fill-yield-factors", title: "Void Fill Yield Factors", description: "Calibrate paper, pillows, and other void-fill planning factors with production samples.", intro: "Yield is an operating measurement, not a universal material constant.",
     rows: [["Void volume", "Internal container volume minus simplified packed-product volume; geometry can make usable void different."],["Fill factor", "A user-set multiplier applied to estimated void to reflect compression, gaps, and method."],["Paper sheet yield", "A measured filled volume per sheet under a documented crumpling and placement method."],["Dispensed volume", "Supplier-rated or operator-measured output from a machine setting; verify after material changes."],["Recovery", "How well a fill maintains volume after compression and handling."],["Waste allowance", "Additional quantity for setup, trimming, damage, misfeeds, and normal process loss."],["Calibration batch", "A representative set of packs used to compare predicted quantity with actual use."],["Review trigger", "Recalibrate after material, carton, equipment, product, or operator-method changes."]]
   },
   {
-    slug: "master-carton-terms", title: "Master Carton Terms", reviewed: "August 13, 2026", modified: "2026-08-13", description: "Define case pack, master carton layout, tare, cube, and packed-carton measurements.", intro: "Use the same master-carton terms across purchasing, packing, storage, and pallet planning.",
-    rows: [["Packed unit", "The finished inner item or retail pack placed into the master carton."],["Case pack", "The standard number of saleable units assigned to a sealed case or carton."],["Columns, rows, layers", "The explicit orthogonal arrangement used for the dimension estimate."],["Internal dimensions", "Usable carton space for the planned layout, gaps, dividers, and clearance."],["External dimensions", "Finished outside dimensions used for cube, storage, and unit-load planning."],["Tare weight", "Carton, dividers, liners, closure, and other packing weight without product."],["Gross packed weight", "Product weight plus tare weight for the completed carton."],["Carton cube", "External length × width × height, stated in a consistent cubic unit."]]
+    slug: "master-carton-terms", title: "Master Carton Terms", reviewed: "December 22, 2026", modified: "2026-12-22", description: "Define case pack, master carton layout, tare, cube, and packed-carton measurements.", intro: "Use the same master-carton terms across purchasing, packing, storage, and pallet planning.",
+    rows: [["Packed unit", "The finished inner item or retail pack placed into the master carton."],["Case pack", "The standard number of saleable units assigned to a sealed case or carton."],["Inner pack", "A smaller grouped pack of eaches that sits inside the master carton, such as a box of 6 inside a carton of 24. Use the <a href=\"/tools/inner-pack-breakdown.html\">Inner Pack and Master Carton Calculator</a> to split a quantity across both levels."],["Pack configuration", "The count structure written as inners × eaches, for example 4 × 6 = 24 units per master carton."],["Full-case quantity", "An order or shipment quantity that is an exact multiple of the case pack. The <a href=\"/tools/case-order-quantity.html\">Full Case Order Quantity Calculator</a> rounds a request to one."],["Columns, rows, layers", "The explicit orthogonal arrangement used for the dimension estimate."],["Internal dimensions", "Usable carton space for the planned layout, gaps, dividers, and clearance."],["External dimensions", "Finished outside dimensions used for cube, storage, and unit-load planning."],["Tare weight", "Carton, dividers, liners, closure, and other packing weight without product."],["Gross packed weight", "Product weight plus tare weight for the completed carton."],["Carton cube", "External length × width × height, stated in a consistent cubic unit."]]
   },
   {
     slug: "pallet-and-unit-load-terms", title: "Pallet and Unit Load Terms", description: "Define pallet footprint, layers, utilization, overhang, containment, and load limits.", intro: "A calculated pallet pattern is only the first step in physical unit-load design.",
@@ -1908,7 +1951,7 @@ const stripAfterPrefixTools = new Set(["master-carton-dimensions", "master-carto
 
 function calculatorPage(tool) {
   const countFields = wholeCountFields[tool.slug] || {};
-  if (Object.keys(countFields).length && !["carton-cube", "carton-count", "master-carton-weight", "master-carton-dimensions", "pallet-height", "cases-per-pallet", "pallet-utilization"].includes(tool.slug)) tool.reviewed = "October 9, 2026";
+  if (Object.keys(countFields).length && !["carton-cube", "carton-count", "master-carton-weight", "master-carton-dimensions", "pallet-height", "cases-per-pallet", "pallet-utilization", "inner-pack-breakdown", "case-order-quantity"].includes(tool.slug)) tool.reviewed = "October 9, 2026";
   const file = `tools/${tool.slug}.html`;
   const title = tool.title;
   const schema = {
@@ -1949,6 +1992,7 @@ function calculatorPage(tool) {
     : tool.slug === "pallet-height" ? "20261110-height-ceiling"
     : tool.slug === "carton-count" ? "20261023-carton-count"
     : tool.slug === "carton-cube" ? "20261130-cube-small-volume"
+    : ["inner-pack-breakdown", "case-order-quantity"].includes(tool.slug) ? "20261222-pack-quantity"
     : ["cases-per-pallet", "pallet-utilization"].includes(tool.slug) ? "20261208-pallet-decimal-grid"
     : Object.keys(countFields).length ? "20261009-discrete-counts"
     : adhesiveTools.some(({ slug }) => slug === tool.slug)
@@ -2263,9 +2307,29 @@ function indexableFiles() {
   ];
 }
 
+// lastmod = the date a page's HTML last actually changed: its last Git commit, or today when the
+// freshly generated file differs from HEAD (or is new). Without Git, lastmod is omitted rather than guessed.
+function pageLastModified(file) {
+  const { execFileSync } = require("child_process");
+  const run = (args) => execFileSync("git", args, { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+  try {
+    const tracked = run(["ls-files", "--", file]);
+    const changed = tracked ? run(["status", "--porcelain", "--", file]) : "new";
+    if (changed) {
+      const now = new Date(Date.now() + 9 * 3600 * 1000);
+      return now.toISOString().slice(0, 10);
+    }
+    return run(["log", "-1", "--format=%cs", "--", file]) || null;
+  } catch (error) {
+    return null;
+  }
+}
+
 function discoveryFiles() {
-  const urls = indexableFiles().map((file) => pageUrl(file));
-  write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((url) => `  <url><loc>${url}</loc></url>`).join("\n")}\n</urlset>\n`);
+  const files = indexableFiles();
+  const urls = files.map((file) => pageUrl(file));
+  const lastModified = new Map(files.map((file) => [pageUrl(file), pageLastModified(file)]));
+  write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((url) => `  <url><loc>${url}</loc>${lastModified.get(url) ? `<lastmod>${lastModified.get(url)}</lastmod>` : ""}</url>`).join("\n")}\n</urlset>\n`);
   write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
   write("llms.txt", `# Pack Prep Tools\n\nPackaging calculations and operating references for repeatable shipment preparation.\n\n## Calculators (${tools.length})\n${tools.map((tool) => `- [${tool.title}](${SITE}/tools/${tool.slug}.html): ${tool.description}`).join("\n")}\n\n## Workflow tools (${workflowTools.length})\n${workflowTools.map((tool) => `- [${tool.title}](${SITE}/tools/${tool.slug}.html): ${tool.description}`).join("\n")}\n\n## Film and seal tests\n- [Film and seal test tools](${SITE}/film-testing.html)\n${filmTests.map((tool) => `- [${tool.title}](${SITE}/tools/${tool.slug}.html): ${tool.description}`).join("\n")}\n\n## Guides (${guides.length})\n${guides.map((guide) => `- [${guide.title}](${SITE}/guides/${guide.slug}.html): ${guide.description}`).join("\n")}\n\n## Reference (${references.length})\n${references.map((reference) => `- [${reference.title}](${SITE}/reference/${reference.slug}.html): ${reference.description}`).join("\n")}\n\nAll calculator and workflow outputs are planning records. Verify physical packs and current supplier, marketplace, carrier, facility, and regulatory requirements.\n`);
 }

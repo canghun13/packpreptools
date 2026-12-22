@@ -2,7 +2,7 @@
 
 Packaging calculations and operating references for repeatable shipment preparation.
 
-## Calculators (42)
+## Calculators (44)
 - [Dimensional Weight Calculator](https://packpreptools.com/tools/dimensional-weight.html): Calculate dimensional weight in pounds or kilograms from package dimensions and a carrier divisor.
 - [Length + Girth Calculator](https://packpreptools.com/tools/length-girth.html): Calculate package length plus girth in inches or centimeters for shipping size checks.
 - [Box Size Calculator](https://packpreptools.com/tools/box-size.html): Estimate minimum internal box dimensions from product size, cushioning thickness, and clearance.
@@ -35,6 +35,8 @@ Packaging calculations and operating references for repeatable shipment preparat
 - [Pallet Layer Count Calculator](https://packpreptools.com/tools/pallet-layer-count.html): Calculate required pallet layers within a user-entered maximum.
 - [Pallet Height Calculator](https://packpreptools.com/tools/pallet-height.html): Check pallet, load, and top allowance against a user-entered height maximum.
 - [Pallet Utilization Calculator](https://packpreptools.com/tools/pallet-utilization.html): Estimate pallet footprint utilization from case footprint and cases per layer.
+- [Inner Pack and Master Carton Calculator](https://packpreptools.com/tools/inner-pack-breakdown.html): Break a unit quantity into full master cartons, extra inner packs, and loose eaches from a two-level case pack.
+- [Full Case Order Quantity Calculator](https://packpreptools.com/tools/case-order-quantity.html): Round a requested unit quantity to full cases, apply a minimum order, and find a quantity that fits two different case packs.
 - [Shipping Damage Rate Calculator](https://packpreptools.com/tools/shipping-damage-rate.html): Calculate an observed shipping damage rate, unaffected shipment count, and incident frequency from your own records.
 - [Packaging Failure Cost Calculator](https://packpreptools.com/tools/packaging-failure-cost.html): Estimate direct packaging failure cost from incidents, replacement, reshipment, handling, support labor, and other entered costs.
 - [Packaging Trial Comparison Tool](https://packpreptools.com/tools/packaging-trial-comparison.html): Compare two packaging trial variants on the same observed damage, material cost, packing time, and package-weight criteria.

@@ -160,6 +160,18 @@ const phaseCases = {
     [{tankCapacity:1,startFill:.02,reserve:.01,usage:1,runHours:.01},.01],
     {tankCapacity:10,startFill:5,reserve:5,usage:1,runHours:1}
   ],
+  "inner-pack-breakdown": [
+    [{units:1457,unitsPerInner:6,innersPerMaster:4},60],
+    [{units:24,unitsPerInner:6,innersPerMaster:4},1],
+    [{units:5,unitsPerInner:6,innersPerMaster:4},0],
+    {units:10,unitsPerInner:0,innersPerMaster:4}
+  ],
+  "case-order-quantity": [
+    [{requested:8900,perCase:24,minimum:0,secondPack:0},371],
+    [{requested:48,perCase:24,minimum:0,secondPack:0},2],
+    [{requested:1,perCase:1000,minimum:0,secondPack:0},1],
+    {requested:0,perCase:24,minimum:0,secondPack:0}
+  ],
   "adhesive-output-calibration": [
     [{mass:48,seconds:20,nozzles:2,target:75,tolerance:5},72],
     [{mass:60,seconds:60,nozzles:1,target:60,tolerance:0},60],
@@ -599,6 +611,54 @@ for (const [divisor, offset, layersList] of [
 checks += heightGridChecks;
 console.log("PALLET HEIGHT CEILING GRID PASS — " + heightGridChecks + " integer-oracle equality, clearance and genuine-excess checks");
 
-assert.strictEqual(Object.keys(calculators).length, 42, "Expected 42 calculator implementations");
+
+// Two-level pack breakdown and full-case ordering: exhaustive integer oracle.
+{
+  const parse = (text) => Number(String(text).split(" ")[0].replaceAll(",", ""));
+  for (let perInner = 1; perInner <= 7; perInner += 1) {
+    for (let inners = 1; inners <= 6; inners += 1) {
+      for (let units = 1; units <= 120; units += 1) {
+        const r = calculators["inner-pack-breakdown"]({ units, unitsPerInner: perInner, innersPerMaster: inners });
+        const masters = parse(r.values["Full master cartons"]);
+        const extra = parse(r.values["Extra full inner packs"]);
+        const loose = parse(r.values["Loose eaches"]);
+        assert.strictEqual(masters * perInner * inners + extra * perInner + loose, units, "pack breakdown must reconcile");
+        assert.ok(extra < inners && loose < perInner, "remainders must be smaller than the next pack level");
+        checks += 2;
+      }
+    }
+  }
+  for (let perCase = 1; perCase <= 30; perCase += 1) {
+    for (let requested = 1; requested <= 200; requested += 1) {
+      for (const minimum of [0, 50, 199]) {
+        const r = calculators["case-order-quantity"]({ requested, perCase, minimum, secondPack: 0 });
+        let orderCases = 0;
+        while (orderCases * perCase < requested || orderCases * perCase < minimum) orderCases += 1;
+        assert.strictEqual(r.primary, `Order ${orderCases.toLocaleString("en-US")} ${orderCases === 1 ? "case" : "cases"} = ${(orderCases * perCase).toLocaleString("en-US")} units`);
+        checks += 1;
+      }
+    }
+  }
+  for (let a = 1; a <= 40; a += 1) {
+    for (let b = 1; b <= 40; b += 1) {
+      let common = 1;
+      while (common % a || common % b) common += 1;
+      const r = calculators["case-order-quantity"]({ requested: 1, perCase: a, minimum: 0, secondPack: b });
+      assert.ok(r.values["Smallest quantity in full cases of both packs"].startsWith(`${common.toLocaleString("en-US")} units`), `common multiple ${a}/${b}`);
+      checks += 1;
+    }
+  }
+  assert.strictEqual(calculators["case-order-quantity"]({ requested: 1000, perCase: 225, minimum: 0, secondPack: 160 }).values["First common quantity at or above the request"], "7,200 units");
+  assert.deepStrictEqual(calculators["inner-pack-breakdown"]({ units: "1457", unitsPerInner: "6", innersPerMaster: "4" }), calculators["inner-pack-breakdown"]({ units: 1457, unitsPerInner: 6, innersPerMaster: 4 }));
+  for (const bad of [0.5, -1, "", undefined, NaN, Infinity]) {
+    throws("inner-pack-breakdown", { units: bad, unitsPerInner: 6, innersPerMaster: 4 });
+    throws("case-order-quantity", { requested: 10, perCase: bad, minimum: 0, secondPack: 0 });
+  }
+  throws("case-order-quantity", { requested: 10, perCase: 6, minimum: 2.5, secondPack: 0 });
+  checks += 2;
+  console.log("PACK QUANTITY ORACLE PASS — inner-pack breakdown, full-case rounding, minimum order, and two-pack common multiples");
+}
+
+assert.strictEqual(Object.keys(calculators).length, 44, "Expected 44 calculator implementations");
 assert.ok(checks >= 213, `Expected at least 213 independent checks; found ${checks}`);
 console.log(`CALCULATION VERIFICATION PASS — ${Object.keys(calculators).length} calculators, ${checks} independent checks`);

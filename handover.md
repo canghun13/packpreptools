@@ -39,13 +39,14 @@
 
 2026-12-22 기준 (Claude 인수 후 실측). 이 절은 항상 최신 상태로 덮어쓴다. 과거 수치는 §14 이후 날짜별 기록에 남긴다.
 
-- 공개 HTML 90개 = 색인 89개 + 404(noindex) 1개
+- 공개 HTML 92개 = 색인 91개 + 404(noindex) 1개 (2026-12-22 신규 계산기 2개 추가 후)
 - 기본·허브·기타 12개: Home, Tools, Guides, Reference, About, Contact, Privacy, 404, 허브 4개(quality, adhesive, pack-instructions, film-testing)
-- Tool 50개 = 계산기 42 + 기록(workflow) Tool 4 + Film 시험 Tool 4
+- Tool 52개 = 계산기 44 + 기록(workflow) Tool 4 + Film 시험 Tool 4
 - Guides 15개, Reference 13개, JavaScript 11개
 - 원본: `scripts/generate-site.js`(+ `scripts/film-test-content.js`, `scripts/film-test-pages.js`). HTML을 직접 고치지 말고 생성기를 고친 뒤 `npm run build`
 - 계산 로직: `assets/calculators.js`, `assets/workflow-tools.js`, `assets/film-tests.js`
 - 검증: `npm test` (qa + calculators + workflows + film)
+- sitemap `lastmod`는 생성기가 Git 기록에서 계산한다(마지막 커밋 날짜, 변경·신규 파일은 오늘). **얕은 clone(--depth)에서 build하면 날짜가 틀어지므로 전체 history로 작업**한다
 - 배포: GitHub Pages(classic, Jekyll 처리) → Cloudflare. `_config.yml`의 `exclude`로 handover.md, README.md, research, scripts, package.json은 도메인에 게시하지 않는다(2026-12-22 추가, QA가 검사)
 - 수익화 목표: Google AdSense 신청 예정. 광고 코드·ads.txt는 승인 후 실제 게시자 ID를 받은 뒤에만 추가한다
 
@@ -2876,3 +2877,19 @@ git status
 - 오늘 커밋 4개(`9f7edf2` 내부 문서 비공개, `9b00aa5` 도구 템플릿 문구, `0b180ed` Guide·Reference 채움 문단, `5077cb6` Privacy·About·Contact) 모두 GitHub Pages 배포 성공.
 - 실제 사이트 확인: /handover.md, /research/*.md → 404. box-size 공식 아래 새 문장, Validate·Next action 문구 없음. void-fill Guide에 Evidence 섹션 없음, Test first 문구. Privacy 시행일 2026-12-22와 Advertising 섹션. 홈페이지 배지 5개 순서 그대로.
 - 다음 후보(우선순위 순): (1) 단어 수 경고가 뜬 Guide 13쪽·Reference 9쪽에 실제 예시·수치 표 보강, (2) 단위가 cm여도 입력칸 옆 표시가 "in / cm"로 고정된 문제, (3) 홈페이지 CSS 캐시 키(20260802-quality)가 다른 페이지와 다른 점 정리, (4) AdSense 승인 후 광고 코드와 ads.txt 추가.
+
+## 2026-12-22 — 주간 리뷰(앞당김): Google 색인 현황, 신규 계산기 2개, lastmod
+
+- 상세 원장 `research/weekly-growth-review-2026-12-22.md`. 근거는 사용자가 준 GSC 성과·색인 2종, GA4 개요(11/24–12/21), Bing 페이지·키워드 보고서뿐.
+- **핵심 사실:** GSC 노출 201회는 전부 홈페이지에서 나옴(클릭 0, 평균 순위 69). 색인 안 됨 = 크롤링됨 46 + 발견됨 41 = 87개 / 색인 대상 89개. 사실상 Google 색인은 홈페이지뿐. 크롤링 날짜는 모두 7/26–9/28로, 오늘 템플릿 정리 이전 버전 기준 판정이다. 반면 Bing에서는 64쪽이 노출되고 클릭은 약 18회(carton-count 236회, carton-cube 153회·클릭 5, master-carton-dimensions 131회·클릭 2). GA4는 Singapore 117명이 홈 이탈률 96%인 자동 트래픽이고, 실제 검색 유입은 극소량이다.
+- **수익화 판단:** AdSense 승인과 수익의 병목은 Google 색인이다. (1) 정리된 페이지 재크롤 유도, (2) Bing에서 검증된 롱테일 의도에 맞춘 도구 추가, (3) 노출 많은 master-carton 클러스터 보강 순서로 정했다.
+- **GO, 신규 계산기 2개(Master cartons 카테고리):**
+  - `/tools/inner-pack-breakdown.html`: 단위 수를 master carton + inner pack + eaches로 분해한다. 소수 master 환산, 다음 master까지 남은 수량도 보여준다.
+  - `/tools/case-order-quantity.html`: 요청 수량을 full case로 내림·올림하고 MOQ(단위)를 적용한다. 서로 다른 두 case pack의 최소공배수와, 요청 이상인 첫 공통 수량도 계산한다.
+  - 중복 확인: carton-count(1단계, 부분 carton 허용), case-pack(케이스→총수량 역방향)과 역할이 다르다. 본문 첫 단락에 차이를 명시했고, 네 도구를 서로 링크했다.
+  - 경쟁 확인(웹 검색): 두 의도 모두 상위권이 용어 설명 글·ERP 문서·Excel 공식뿐이고 전용 무료 계산기는 없다. 경쟁이 센 head 키워드("master carton calculator", container loading)는 피하고, Bing 실제 검색 문구 계열의 롱테일을 노린다.
+- **보강:** Master Carton Terms에 Inner pack, Pack configuration, Full-case quantity 행을 추가하고 신규 도구 링크를 넣었다(검토일 12/22). Box Style Glossary에 Score line을 추가했다. carton-count·case-pack의 관련 도구 링크에 신규 2개를 추가했다.
+- **lastmod:** sitemap에 Git 기준 실제 변경일을 넣었다. 오늘 바뀐 73쪽은 2026-12-22, 나머지는 실제 마지막 커밋일이다.
+- 검증: `npm test` 전부 PASS(계산 44개·194,800여 검사, 신규 도구 정수 오라클 포함), QA 92 HTML/91 sitemap. 로컬 390/1440 전 92쪽 이상 0. 신규 2쪽 계산·재계산·소수 입력 오류·Reset 정상, 결과 패널 390px 줄바꿈 정상. `assets/calculators.js` 캐시 키는 신규 2쪽만 `20261222-pack-quantity`(기존 페이지는 기존 키 유지).
+- **사용자 조치 권장:** GSC URL 검사 → 색인 생성 요청을 하루 한도 안에서 순서대로 진행. 우선순위는 carton-count, carton-cube, master-carton-dimensions, case-pack, master-carton-weight, case-order-quantity, inner-pack-breakdown, reference/internal-vs-external-box-dimensions, guides/how-much-packaging-clearance, cases-per-pallet. sitemap도 다시 제출한다.
+- 다음: 위 페이지의 GSC 색인 상태 변화 확인(재크롤 날짜가 12/22 이후인지), Bing에서 carton-count 노출 236회·클릭 0(순위 5.7)의 title/description 개선 여부 검토, Guide 13·Reference 9쪽 실측 예시 보강.

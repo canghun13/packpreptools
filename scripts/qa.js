@@ -67,11 +67,11 @@ function pageUrlForQa(file) {
 
 const allFiles = walk(ROOT);
 const htmlFiles = allFiles.filter((file) => file.endsWith(".html"));
-if (htmlFiles.length !== 90) fail(`Expected exactly 90 public HTML files; found ${htmlFiles.length}.`);
+if (htmlFiles.length !== 92) fail(`Expected exactly 92 public HTML files; found ${htmlFiles.length}.`);
 const toolFiles = htmlFiles.filter((file) => rel(file).startsWith("tools/"));
 const guideFiles = htmlFiles.filter((file) => rel(file).startsWith("guides/"));
 const referenceFiles = htmlFiles.filter((file) => rel(file).startsWith("reference/"));
-if (toolFiles.length !== 50) fail(`Expected exactly 50 tool pages; found ${toolFiles.length}.`);
+if (toolFiles.length !== 52) fail(`Expected exactly 52 tool pages; found ${toolFiles.length}.`);
 if (guideFiles.length !== 15) fail(`Expected exactly 15 guides; found ${guideFiles.length}.`);
 if (referenceFiles.length !== 13) fail(`Expected exactly 13 reference pages; found ${referenceFiles.length}.`);
 
@@ -261,7 +261,7 @@ for (const file of htmlFiles) {
   }
 }
 
-if (calculatorPageCount !== 42) fail(`Expected exactly 42 calculator pages; found ${calculatorPageCount}.`);
+if (calculatorPageCount !== 44) fail(`Expected exactly 44 calculator pages; found ${calculatorPageCount}.`);
 if (workflowToolPageCount !== 4) fail(`Expected exactly 4 workflow tool pages; found ${workflowToolPageCount}.`);
 if (filmTestPageCount !== 4) fail(`Expected exactly 4 film test pages; found ${filmTestPageCount}.`);
 
@@ -318,7 +318,7 @@ if (!/\.workflow-document-index\s*{[^}]*margin-top:/i.test(stylesheet)) {
 
 const sitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
 const sitemapUrls = matches(sitemap, /<loc>([^<]+)<\/loc>/g).map((match) => match[1]);
-if (sitemapUrls.length !== 89) fail(`sitemap.xml: expected exactly 89 URLs; found ${sitemapUrls.length}.`);
+if (sitemapUrls.length !== 91) fail(`sitemap.xml: expected exactly 91 URLs; found ${sitemapUrls.length}.`);
 if (new Set(sitemapUrls).size !== sitemapUrls.length) fail("sitemap.xml: duplicate URL.");
 if (sitemapUrls.includes(`${SITE}/404.html`)) fail("sitemap.xml: 404 must not be listed.");
 for (const url of indexableCanonicals) if (!sitemapUrls.includes(url)) fail(`sitemap.xml: missing ${url}.`);
